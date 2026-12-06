@@ -1,0 +1,16 @@
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\bin\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.exe
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\bin\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.deps.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\bin\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.runtimeconfig.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\bin\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\bin\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\obj\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.csproj.AssemblyReference.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\obj\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\obj\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.AssemblyInfoInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\obj\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.AssemblyInfo.cs
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\obj\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.csproj.CoreCompileInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\obj\ReservationReminderIntegrationHarness\debug\Reservat.84FBF714.Up2Date
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\obj\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\obj\ReservationReminderIntegrationHarness\debug\refint\ReservationReminderIntegrationHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\obj\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\obj\ReservationReminderIntegrationHarness\debug\ReservationReminderIntegrationHarness.genruntimeconfig.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i8-harness\obj\ReservationReminderIntegrationHarness\debug\ref\ReservationReminderIntegrationHarness.dll

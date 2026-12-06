@@ -1,0 +1,16 @@
+http://127.0.0.1:5214 : The term 'http://127.0.0.1:5214' is not recognized as the name of a cmdlet, function, script 
+file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct 
+and try again.
+At line:1 char:26
++ $env:VITE_DEV_API_TARGET=http://127.0.0.1:5214; npm run dev -- --port ...
++                          ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (http://127.0.0.1:5214:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+[31merror when starting dev server:
+Error: Port 5187 is already in use
+    at httpServerStart (file:///C:/Users/thain/Desktop/CHUY%C3%8AN%20%C4%90%E1%BB%80%20TN/CDTN_FE/node_modules/vite/dist/node/chunks/node.js:14661:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async startServer (file:///C:/Users/thain/Desktop/CHUY%C3%8AN%20%C4%90%E1%BB%80%20TN/CDTN_FE/node_modules/vite/dist/node/chunks/node.js:25127:30)
+    at async Object.listen (file:///C:/Users/thain/Desktop/CHUY%C3%8AN%20%C4%90%E1%BB%80%20TN/CDTN_FE/node_modules/vite/dist/node/chunks/node.js:24933:4)
+    at async CAC.<anonymous> (file:///C:/Users/thain/Desktop/CHUY%C3%8AN%20%C4%90%E1%BB%80%20TN/CDTN_FE/node_modules/vite/dist/node/cli.js:735:3)[39m

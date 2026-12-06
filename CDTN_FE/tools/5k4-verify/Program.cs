@@ -1,0 +1,23 @@
+using System.Reflection;
+using Microsoft.Extensions.Configuration;
+using MySqlConnector;
+var prefix=args[0]; var cfg=new ConfigurationBuilder().AddUserSecrets(Assembly.GetExecutingAssembly()).Build();
+var raw=cfg.GetConnectionString("FacultyIntegrationTest")??throw new Exception("Missing test connection");
+var b=new MySqlConnectionStringBuilder(raw); await using var c=new MySqlConnection(b.ConnectionString); await c.OpenAsync();
+async Task<string> Scalar(string sql){await using var q=c.CreateCommand();q.CommandText=sql;q.Parameters.AddWithValue("@p",prefix);return Convert.ToString(await q.ExecuteScalarAsync())??"NULL";}
+var db=await Scalar("SELECT DATABASE()");if(db!="cdtn_faculty_test_20261101155931")throw new Exception("Wrong database");
+Console.WriteLine("DATABASE="+db);
+Console.WriteLine("LEADER="+await Scalar("SELECT u.username FROM student_groups g JOIN users u ON u.id=g.leader_student_id WHERE g.name=CONCAT(@p,'G0')"));
+Console.WriteLine("A_MEMBERSHIP="+await Scalar("SELECT CONCAT(IF(left_at IS NULL,'ACTIVE','LEFT'),'/',COALESCE(leave_reason,'NULL')) FROM student_group_members m JOIN users u ON u.id=m.student_id JOIN student_groups g ON g.id=m.group_id WHERE g.name=CONCAT(@p,'G0') AND u.username=CONCAT(@p,'s0') ORDER BY m.id DESC LIMIT 1"));
+Console.WriteLine("B_MEMBERSHIP="+await Scalar("SELECT IF(m.left_at IS NULL,'ACTIVE','LEFT') FROM student_group_members m JOIN users u ON u.id=m.student_id JOIN student_groups g ON g.id=m.group_id WHERE g.name=CONCAT(@p,'G0') AND u.username=CONCAT(@p,'s1') ORDER BY m.id DESC LIMIT 1"));
+Console.WriteLine("ASSIGNMENT="+await Scalar("SELECT CONCAT(IF(unassigned_at IS NULL,'ACTIVE','RELEASED'),'/',progress_status) FROM topic_assignments a JOIN student_groups g ON g.id=a.student_group_id WHERE g.name=CONCAT(@p,'G0') ORDER BY a.id DESC LIMIT 1"));
+Console.WriteLine("SUBMITTED_BY="+await Scalar("SELECT u.username FROM topic_requests r JOIN users u ON u.id=r.submitted_by_id JOIN student_groups g ON g.id=r.student_group_id WHERE g.name=CONCAT(@p,'G0') ORDER BY r.id DESC LIMIT 1"));
+Console.WriteLine("INVITED_BY_HISTORY="+await Scalar("SELECT CONCAT(u.username,'/',i.status) FROM student_group_invitations i JOIN users u ON u.id=i.invited_by_id JOIN student_groups g ON g.id=i.group_id WHERE g.name=CONCAT(@p,'G0') ORDER BY i.id DESC LIMIT 1"));
+Console.WriteLine("LATEST_INVITATION="+await Scalar("SELECT CONCAT(i.id,'/',i.status,'/',IF(i.responded_at IS NULL,'NULL','SET'),'/',u.username) FROM student_group_invitations i JOIN users u ON u.id=i.invited_by_id JOIN student_groups g ON g.id=i.group_id WHERE g.name=CONCAT(@p,'G0') ORDER BY i.id DESC LIMIT 1"));
+Console.WriteLine("C_ACTIVE_MEMBERSHIPS_IN_CLASS="+await Scalar("SELECT COUNT(*) FROM student_group_members m JOIN users u ON u.id=m.student_id JOIN student_groups g ON g.id=m.group_id WHERE u.username=CONCAT(@p,'s2') AND g.name=CONCAT(@p,'G0') AND m.left_at IS NULL"));
+Console.WriteLine("CANCEL_NOTIFICATIONS="+await Scalar("SELECT COUNT(*) FROM notifications n JOIN users u ON u.id=n.user_id WHERE u.username=CONCAT(@p,'s2') AND n.type='GROUP_INVITATION_CANCELLED'"));
+Console.WriteLine("TRANSFER_AUDIT="+await Scalar("SELECT COUNT(*) FROM audit_logs a JOIN student_groups g ON CAST(g.id AS CHAR)=a.entity_id WHERE a.entity_type='StudentGroup' AND a.action='STUDENT_GROUP_LEADER_TRANSFERRED' AND g.name=CONCAT(@p,'G0')"));
+Console.WriteLine("LEAVE_AUDIT="+await Scalar("SELECT COUNT(*) FROM audit_logs a JOIN users u ON u.id=a.actor_user_id WHERE a.entity_type='StudentGroupMember' AND a.action='STUDENT_GROUP_MEMBER_LEFT' AND u.username=CONCAT(@p,'s0')"));
+Console.WriteLine("TRANSFER_NOTIFICATIONS="+await Scalar("SELECT COUNT(*) FROM notifications n WHERE n.type='GROUP_LEADER_CHANGED' AND n.content LIKE CONCAT('%',@p,'G0%')"));
+Console.WriteLine("LEAVE_NOTIFICATIONS="+await Scalar("SELECT COUNT(*) FROM notifications n WHERE n.type='GROUP_MEMBER_LEFT' AND n.content LIKE CONCAT('%',@p,'G0%')"));
+Console.WriteLine("PROPOSAL5="+await Scalar("SELECT CONCAT(status,'/',COALESCE(student_group_id,'NULL'),'/',COALESCE(topic_id,'NULL')) FROM topic_requests WHERE id=5"));

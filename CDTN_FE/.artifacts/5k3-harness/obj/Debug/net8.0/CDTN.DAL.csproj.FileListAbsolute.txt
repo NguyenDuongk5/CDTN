@@ -1,0 +1,5 @@
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\5k3-harness\obj\Debug\net8.0\CDTN.DAL.csproj.AssemblyReference.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\5k3-harness\obj\Debug\net8.0\CDTN.DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\5k3-harness\obj\Debug\net8.0\CDTN.DAL.AssemblyInfoInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\5k3-harness\obj\Debug\net8.0\CDTN.DAL.AssemblyInfo.cs
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\5k3-harness\obj\Debug\net8.0\CDTN.DAL.csproj.CoreCompileInputs.cache

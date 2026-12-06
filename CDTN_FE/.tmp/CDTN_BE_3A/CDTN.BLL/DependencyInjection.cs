@@ -1,0 +1,32 @@
+using CDTN.BLL.Auth;
+using CDTN.BLL.Seed;
+using CDTN.DAL;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace CDTN.BLL;
+
+public static class DependencyInjection
+{
+    /// <summary>Đăng ký lớp nghiệp vụ và lớp dữ liệu. Options (Jwt, Seed) được bind ở lớp API.</summary>
+    public static IServiceCollection AddBusinessLayer(this IServiceCollection services, string connectionString)
+    {
+        services.AddDataAccess(connectionString);
+
+        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<IPasswordHasher>(new BCryptPasswordHasher());
+        services.AddSingleton<ITokenService, TokenService>();
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<Admin.IAccountService, Admin.AccountService>();
+        services.AddScoped<Admin.IFacultyService, Admin.FacultyService>();
+        services.AddScoped<TopicPeriods.ITopicPeriodService, TopicPeriods.TopicPeriodService>();
+        services.AddScoped<Admin.IClassService, Admin.ClassService>();
+        services.AddScoped<Teaching.ILecturerAccess, Teaching.LecturerAccess>();
+        services.AddScoped<Teaching.ILecturerClassService, Teaching.LecturerClassService>();
+        services.AddScoped<Teaching.ITopicService, Teaching.TopicService>();
+        services.AddScoped<Teaching.IRequestService, Teaching.RequestService>();
+        services.AddScoped<Teaching.IStudentGroupService, Teaching.StudentGroupService>();
+        services.AddScoped<AdminSeeder>();
+
+        return services;
+    }
+}

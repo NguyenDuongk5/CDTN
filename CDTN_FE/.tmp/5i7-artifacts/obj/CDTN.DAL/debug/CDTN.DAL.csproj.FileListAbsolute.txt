@@ -1,0 +1,12 @@
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\bin\CDTN.DAL\debug\CDTN.DAL.deps.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\bin\CDTN.DAL\debug\CDTN.DAL.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\bin\CDTN.DAL\debug\CDTN.DAL.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\CDTN.DAL\debug\CDTN.DAL.csproj.AssemblyReference.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\CDTN.DAL\debug\CDTN.DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\CDTN.DAL\debug\CDTN.DAL.AssemblyInfoInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\CDTN.DAL\debug\CDTN.DAL.AssemblyInfo.cs
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\CDTN.DAL\debug\CDTN.DAL.csproj.CoreCompileInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\CDTN.DAL\debug\CDTN.DAL.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\CDTN.DAL\debug\refint\CDTN.DAL.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\CDTN.DAL\debug\CDTN.DAL.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\CDTN.DAL\debug\ref\CDTN.DAL.dll

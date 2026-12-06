@@ -1,0 +1,6 @@
+@CDTN.API_HostAddress = http://localhost:5150
+
+GET {{CDTN.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

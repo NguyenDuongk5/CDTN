@@ -1,0 +1,334 @@
+/* Bảng màu dùng chung của CDTN và các biến ghi đè Element Plus. */
+:root {
+  color-scheme: light;
+
+  --app-navy: #2f4e6f;
+  --app-navy-hover: #4b6c8f;
+  --app-blue: #6d8db4;
+  --app-lavender: #9da2cc;
+  --app-orchid: #c8a7cf;
+  --app-blush: #e6c1bc;
+  --app-cream: #f8eadf;
+
+  --app-primary: var(--app-navy);
+  --app-primary-dark: #243f5b;
+  --app-primary-hover: var(--app-navy-hover);
+  --app-primary-soft: #e9eef4;
+  --app-accent-soft: #f0eef8;
+  --app-bg: #fcf6f1;
+  --app-surface: #fffdfb;
+  --app-surface-muted: #f8f4f5;
+  --app-border: #d9dce5;
+  --app-border-strong: #b9c5d4;
+  --app-text: #26384a;
+  --app-text-muted: #667586;
+  --app-sidebar-text: #f7f3ef;
+  --app-sidebar-muted: #d8e1eb;
+  --app-sidebar-width: 248px;
+  --app-sidebar-collapsed: 72px;
+  --app-header-height: 64px;
+  --app-radius: 12px;
+  --app-shadow: 0 2px 6px rgba(47, 78, 111, 0.06), 0 10px 28px rgba(47, 78, 111, 0.08);
+  --app-focus-ring: 0 0 0 3px rgba(109, 141, 180, 0.24);
+
+  --el-color-primary: #2f4e6f;
+  --el-color-primary-light-3: #6d839b;
+  --el-color-primary-light-5: #97a7b7;
+  --el-color-primary-light-7: #c1cad4;
+  --el-color-primary-light-8: #d5dce2;
+  --el-color-primary-light-9: #e9eef4;
+  --el-color-primary-dark-2: #263f5a;
+  --el-color-info: #6d8db4;
+  --el-color-success: #4f806a;
+  --el-color-warning: #a06d3f;
+  --el-color-danger: #a5525b;
+  --el-bg-color: #fffdfb;
+  --el-bg-color-page: #fcf6f1;
+  --el-bg-color-overlay: #ffffff;
+  --el-fill-color: #f4f1f3;
+  --el-fill-color-light: #f8f5f4;
+  --el-fill-color-lighter: #fbf8f6;
+  --el-fill-color-extra-light: #fdfbf9;
+  --el-fill-color-dark: #ebe8ec;
+  --el-fill-color-darker: #dedce2;
+  --el-fill-color-blank: #fffdfb;
+  --el-border-color: #d9dce5;
+  --el-border-color-light: #e5e3e8;
+  --el-border-color-lighter: #eeebed;
+  --el-border-color-extra-light: #f4f1f2;
+  --el-border-color-dark: #b9c5d4;
+  --el-text-color-primary: #26384a;
+  --el-text-color-regular: #43566a;
+  --el-text-color-secondary: #667586;
+  --el-text-color-placeholder: #8995a1;
+  --el-text-color-disabled: #a8afb7;
+  --el-mask-color: rgba(35, 50, 68, 0.5);
+  --el-mask-color-extra-light: rgba(35, 50, 68, 0.22);
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-box-shadow-light: 0 6px 20px rgba(47, 78, 111, 0.12);
+  --el-box-shadow-lighter: 0 3px 14px rgba(47, 78, 111, 0.09);
+  --el-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--el-font-family);
+  color: var(--app-text);
+  background: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--app-primary);
+  text-decoration-color: rgba(47, 78, 111, 0.38);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--app-primary-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--app-blue);
+  outline-offset: 2px;
+}
+
+/* Thẻ nội dung dùng chung */
+.app-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+  padding: 24px;
+}
+
+.app-card + .app-card {
+  margin-top: 20px;
+}
+
+.app-card__title {
+  margin: 0 0 16px;
+  color: var(--app-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: var(--app-primary);
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.page-header p {
+  margin: 6px 0 0;
+  color: var(--app-text-muted);
+}
+
+.text-muted {
+  color: var(--app-text-muted);
+}
+
+/* Element Plus: trường nhập liệu, nút và trạng thái tương tác. */
+.el-button {
+  font-weight: 600;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.el-button--primary:not(.is-disabled):hover,
+.el-button--primary:not(.is-disabled):focus-visible {
+  background: var(--app-primary-hover);
+  border-color: var(--app-primary-hover);
+}
+
+.el-button.is-disabled,
+.el-button.is-disabled:hover {
+  opacity: 0.68;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner,
+.el-input-number .el-input__wrapper,
+.el-date-editor.el-input__wrapper {
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--app-border) inset;
+}
+
+.el-input__wrapper:hover,
+.el-select__wrapper:hover,
+.el-textarea__inner:hover {
+  box-shadow: 0 0 0 1px var(--app-blue) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus,
+.el-date-editor.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--app-blue) inset, var(--app-focus-ring);
+}
+
+.el-form-item__label {
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+/* Bảng, phân trang và tab. */
+.el-table {
+  --el-table-header-bg-color: #f1f3f7;
+  --el-table-row-hover-bg-color: #f4f1f8;
+  --el-table-border-color: var(--app-border);
+  --el-table-header-text-color: var(--app-primary);
+  --el-table-text-color: var(--app-text);
+  border-radius: 9px;
+}
+
+.el-table th.el-table__cell {
+  font-weight: 700;
+}
+
+.el-pagination .el-pager li.is-active,
+.el-pagination .btn-prev:not(:disabled):hover,
+.el-pagination .btn-next:not(:disabled):hover,
+.el-pagination .el-pager li:not(.is-disabled):hover {
+  color: var(--app-primary);
+}
+
+.el-pagination.is-background .el-pager li.is-active {
+  color: #fff;
+  background: var(--app-primary);
+}
+
+.el-tabs__item:hover,
+.el-tabs__item.is-active {
+  color: var(--app-primary);
+}
+
+.el-tabs__active-bar {
+  background: var(--app-primary);
+}
+
+.el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active,
+.el-tabs--card > .el-tabs__header .el-tabs__item.is-active {
+  background: #f0eef8;
+  border-color: var(--app-lavender);
+}
+
+/* Menu nổi, breadcrumb, dialog và phản hồi hệ thống. */
+.el-breadcrumb__inner,
+.el-breadcrumb__inner a {
+  color: var(--app-text-muted);
+  font-weight: 600;
+}
+
+.el-breadcrumb__item:last-child .el-breadcrumb__inner {
+  color: var(--app-primary);
+}
+
+.el-dropdown-menu__item:not(.is-disabled):focus,
+.el-dropdown-menu__item:not(.is-disabled):hover,
+.el-select-dropdown__item.is-hovering,
+.el-select-dropdown__item.is-selected {
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
+
+.el-dialog,
+.el-message-box,
+.el-drawer,
+.el-popover.el-popper {
+  border: 1px solid var(--app-border);
+  box-shadow: 0 18px 48px rgba(47, 78, 111, 0.18);
+}
+
+.el-dialog__header,
+.el-message-box__header {
+  border-bottom: 1px solid var(--app-border);
+}
+
+.el-dialog__title,
+.el-message-box__title {
+  color: var(--app-primary);
+  font-weight: 700;
+}
+
+.el-tooltip__trigger:focus-visible {
+  border-radius: 5px;
+}
+
+.el-notification,
+.el-message {
+  border-color: var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+.el-notification__title,
+.el-message-box__title {
+  color: var(--app-text);
+}
+
+.el-alert--info.is-light {
+  color: var(--app-primary);
+  background: #edf2f7;
+  border-color: #cbd8e5;
+}
+
+.el-alert--warning.is-light {
+  background: #fff3e8;
+  border-color: var(--app-blush);
+}
+
+.el-tag--info.el-tag--light,
+.el-tag--info.el-tag--plain {
+  color: #4d5d86;
+  background: #f0eef8;
+  border-color: var(--app-lavender);
+}
+
+.el-loading-mask {
+  background-color: rgba(255, 253, 251, 0.82);
+}
+
+.el-loading-spinner .path {
+  stroke: var(--app-blue);
+}
+
+/* Ẩn trực quan nhưng trình đọc màn hình vẫn đọc được */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 767px) {
+  .app-card {
+    padding: 16px;
+  }
+
+  .page-header h1 {
+    font-size: 19px;
+  }
+}

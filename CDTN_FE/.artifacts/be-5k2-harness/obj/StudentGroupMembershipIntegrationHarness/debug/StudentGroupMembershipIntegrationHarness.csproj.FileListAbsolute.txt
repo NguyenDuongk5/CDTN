@@ -1,0 +1,16 @@
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\bin\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.exe
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\bin\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.deps.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\bin\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.runtimeconfig.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\bin\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\bin\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\obj\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.csproj.AssemblyReference.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\obj\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\obj\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.AssemblyInfoInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\obj\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.AssemblyInfo.cs
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\obj\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.csproj.CoreCompileInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\obj\StudentGroupMembershipIntegrationHarness\debug\StudentG.81C9ABC3.Up2Date
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\obj\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\obj\StudentGroupMembershipIntegrationHarness\debug\refint\StudentGroupMembershipIntegrationHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\obj\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\obj\StudentGroupMembershipIntegrationHarness\debug\StudentGroupMembershipIntegrationHarness.genruntimeconfig.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.artifacts\be-5k2-harness\obj\StudentGroupMembershipIntegrationHarness\debug\ref\StudentGroupMembershipIntegrationHarness.dll

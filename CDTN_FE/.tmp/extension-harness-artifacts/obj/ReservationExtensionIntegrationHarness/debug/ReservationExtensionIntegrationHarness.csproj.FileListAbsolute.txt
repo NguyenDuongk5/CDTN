@@ -1,0 +1,16 @@
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\obj\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.csproj.AssemblyReference.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\obj\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\obj\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.AssemblyInfoInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\obj\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.AssemblyInfo.cs
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\obj\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.csproj.CoreCompileInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\bin\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.exe
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\bin\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.deps.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\bin\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.runtimeconfig.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\bin\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\bin\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\obj\ReservationExtensionIntegrationHarness\debug\Reservat.C1DF7D56.Up2Date
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\obj\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\obj\ReservationExtensionIntegrationHarness\debug\refint\ReservationExtensionIntegrationHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\obj\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\obj\ReservationExtensionIntegrationHarness\debug\ReservationExtensionIntegrationHarness.genruntimeconfig.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\extension-harness-artifacts\obj\ReservationExtensionIntegrationHarness\debug\ref\ReservationExtensionIntegrationHarness.dll

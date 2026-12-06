@@ -1,0 +1,13 @@
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\bin\CDTN.BLL\debug\CDTN.BLL.deps.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\bin\CDTN.BLL\debug\CDTN.BLL.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\bin\CDTN.BLL\debug\CDTN.BLL.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\obj\CDTN.BLL\debug\CDTN.BLL.csproj.AssemblyReference.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\obj\CDTN.BLL\debug\CDTN.BLL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\obj\CDTN.BLL\debug\CDTN.BLL.AssemblyInfoInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\obj\CDTN.BLL\debug\CDTN.BLL.AssemblyInfo.cs
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\obj\CDTN.BLL\debug\CDTN.BLL.csproj.CoreCompileInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\obj\CDTN.BLL\debug\CDTN.BLL.csproj.Up2Date
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\obj\CDTN.BLL\debug\CDTN.BLL.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\obj\CDTN.BLL\debug\refint\CDTN.BLL.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\obj\CDTN.BLL\debug\CDTN.BLL.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness\obj\CDTN.BLL\debug\ref\CDTN.BLL.dll

@@ -1,0 +1,27 @@
+Development : The term 'Development' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:29
++ $env:ASPNETCORE_ENVIRONMENT=Development; $env:ASPNETCORE_URLS=http:// ...
++                             ~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Development:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+http://127.0.0.1:5214 : The term 'http://127.0.0.1:5214' is not recognized as the name of a cmdlet, function, script 
+file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct 
+and try again.
+At line:1 char:63
++ ... NMENT=Development; $env:ASPNETCORE_URLS=http://127.0.0.1:5214; $env:C ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (http://127.0.0.1:5214:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+FacultyIntegrationTest : The term 'FacultyIntegrationTest' is not recognized as the name of a cmdlet, function, script 
+file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct 
+and try again.
+At line:1 char:119
++ ... 5214; $env:CDTN_CONNECTION_STRING_NAME=FacultyIntegrationTest; dotnet ...
++                                            ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (FacultyIntegrationTest:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+Could not execute because the specified command or file was not found.

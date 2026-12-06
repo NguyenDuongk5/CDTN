@@ -1,0 +1,16 @@
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\bin\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.exe
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\bin\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.deps.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\bin\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.runtimeconfig.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\bin\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\bin\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.csproj.AssemblyReference.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.AssemblyInfoInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.AssemblyInfo.cs
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.csproj.CoreCompileInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\ReservationDeadlineBrowserHarness\debug\Reservat.E21C482C.Up2Date
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\ReservationDeadlineBrowserHarness\debug\refint\ReservationDeadlineBrowserHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\ReservationDeadlineBrowserHarness\debug\ReservationDeadlineBrowserHarness.genruntimeconfig.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i7-artifacts\obj\ReservationDeadlineBrowserHarness\debug\ref\ReservationDeadlineBrowserHarness.dll

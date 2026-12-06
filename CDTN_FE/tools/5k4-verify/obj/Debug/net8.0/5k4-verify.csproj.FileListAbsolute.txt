@@ -1,0 +1,17 @@
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\obj\Debug\net8.0\5k4-verify.csproj.AssemblyReference.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\obj\Debug\net8.0\5k4-verify.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\obj\Debug\net8.0\5k4-verify.AssemblyInfoInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\obj\Debug\net8.0\5k4-verify.AssemblyInfo.cs
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\obj\Debug\net8.0\5k4-verify.csproj.CoreCompileInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\bin\Debug\net8.0\5k4-verify.exe
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\bin\Debug\net8.0\5k4-verify.deps.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\bin\Debug\net8.0\5k4-verify.runtimeconfig.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\bin\Debug\net8.0\5k4-verify.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\bin\Debug\net8.0\5k4-verify.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\bin\Debug\net8.0\MySqlConnector.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\obj\Debug\net8.0\5k4-verify.csproj.Up2Date
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\obj\Debug\net8.0\5k4-verify.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\obj\Debug\net8.0\refint\5k4-verify.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\obj\Debug\net8.0\5k4-verify.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\obj\Debug\net8.0\5k4-verify.genruntimeconfig.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\tools\5k4-verify\obj\Debug\net8.0\ref\5k4-verify.dll

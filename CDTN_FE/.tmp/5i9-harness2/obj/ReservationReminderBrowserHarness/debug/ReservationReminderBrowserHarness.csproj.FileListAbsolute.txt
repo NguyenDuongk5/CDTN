@@ -1,0 +1,16 @@
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\bin\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.exe
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\bin\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.deps.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\bin\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.runtimeconfig.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\bin\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\bin\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\obj\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.csproj.AssemblyReference.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\obj\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\obj\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.AssemblyInfoInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\obj\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.AssemblyInfo.cs
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\obj\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.csproj.CoreCompileInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\obj\ReservationReminderBrowserHarness\debug\Reservat.E75B3BED.Up2Date
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\obj\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\obj\ReservationReminderBrowserHarness\debug\refint\ReservationReminderBrowserHarness.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\obj\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\obj\ReservationReminderBrowserHarness\debug\ReservationReminderBrowserHarness.genruntimeconfig.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\5i9-harness2\obj\ReservationReminderBrowserHarness\debug\ref\ReservationReminderBrowserHarness.dll
