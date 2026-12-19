@@ -45,5 +45,10 @@ public static class ErrorCodes
     public const string ConstraintViolated = "CONSTRAINT_VIOLATED";
     public const string ConcurrencyConflict = "CONCURRENCY_CONFLICT";
     public const string TooManyRequests = "TOO_MANY_REQUESTS";
+    public const string AiTimeout = "AI_TIMEOUT";
+    public const string AiProviderUnavailable = "AI_PROVIDER_UNAVAILABLE";
+    public const string AiInvalidResponse = "AI_INVALID_RESPONSE";
+    public const string AiBudgetExceeded = "AI_BUDGET_EXCEEDED";
+    public const string AiQuotaStoreUnavailable = "AI_QUOTA_STORE_UNAVAILABLE";
     public const string InternalError = "INTERNAL_ERROR";
 }

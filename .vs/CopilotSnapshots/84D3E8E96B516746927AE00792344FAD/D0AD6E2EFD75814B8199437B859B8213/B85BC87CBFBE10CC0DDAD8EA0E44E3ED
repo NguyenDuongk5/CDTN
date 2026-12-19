@@ -1,0 +1,452 @@
+﻿# Bộ Manual Test Case CDTN
+# Bộ Manual Test Case CDTN
+
+> Tài liệu này chỉ mô tả chức năng đã đối chiếu từ `CDTN.API/Controllers`, `CDTN_FE/src/api`, router và các view hiện có. Không có test case nào được đánh dấu PASS trước khi có người thực hiện trên môi trường kiểm thử.
+
+## Quy ước
+
+- **P0:** luồng đăng nhập, phân quyền, mất dữ liệu hoặc nghiệp vụ cốt lõi.
+- **P1:** nghiệp vụ chính theo vai trò và validation quan trọng.
+- **P2:** tìm kiếm, lọc, phân trang, thông báo và responsive.
+- Kết quả thực tế, trạng thái và ảnh minh chứng để trống khi bắt đầu thực thi.
+- Dữ liệu dùng trong tài liệu này phải được tạo trên database test, không dùng production.
+
+## Ma trận chức năng theo vai trò
+
+| Vai trò | Chức năng thực tế đã đối chiếu |
+|---|---|
+| ADMIN | Khoa; tài khoản giảng viên; tài khoản sinh viên; khóa/mở khóa; đặt lại mật khẩu; lớp chuyên đề; giảng viên phụ trách chính; mở/khóa/mở khóa/đóng lớp; thêm/xóa sinh viên khỏi lớp; xem chi tiết lớp và nhóm |
+| LECTURER | Danh sách lớp được phân công; chi tiết lớp; nhóm sinh viên; yêu cầu/chủ đề; cập nhật và theo dõi tiến độ theo capability backend |
+| STUDENT | Danh sách lớp; chi tiết lớp; nhóm của tôi; tham gia nhóm; lời mời; yêu cầu/chủ đề; đăng ký chủ đề; theo dõi tiến độ; chi tiết yêu cầu/chủ đề |
+| Tất cả | Đăng nhập, đăng xuất, đổi mật khẩu, hồ sơ cá nhân, thông báo, dashboard, xử lý lỗi và route guard |
+
+---
+
+## AUTH — Authentication và route guard
+
+### AUTH-MAN-001 — Đăng nhập thành công (P0)
+
+- **Tên chức năng:** Đăng nhập.
+- **Mục tiêu:** Xác nhận tài khoản hợp lệ tạo được phiên làm việc.
+- **Vai trò:** ADMIN, LECTURER, STUDENT.
+- **Tiền điều kiện:** Đã có tài khoản active trên database test; đang ở màn hình đăng nhập.
+- **Dữ liệu:** Username hợp lệ; password đúng.
+- **Các bước:** 1. Mở trang login. 2. Nhập username. 3. Nhập password. 4. Nhấn `Đăng nhập hệ thống`. 5. Quan sát URL và dashboard.
+- **Kết quả mong đợi:** Không có lỗi; chuyển đúng dashboard theo role; tên và role hiển thị đúng; refresh trang vẫn giữ phiên hợp lệ.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### AUTH-MAN-002 — Sai username hoặc password (P0)
+
+- **Tên chức năng:** Từ chối thông tin xác thực sai.
+- **Mục tiêu:** Không tạo phiên khi thông tin không đúng.
+- **Vai trò:** Tất cả.
+- **Tiền điều kiện:** Đang ở trang login.
+- **Dữ liệu:** Username tồn tại và password sai; lặp lại với username không tồn tại.
+- **Các bước:** Nhập dữ liệu sai rồi nhấn `Đăng nhập hệ thống`.
+- **Kết quả mong đợi:** Hiển thị lỗi xác thực; không chuyển trang; password bị xóa; không lưu access token vào localStorage/sessionStorage.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### AUTH-MAN-003 — Bỏ trống form đăng nhập (P0)
+
+- **Tên chức năng:** Validation login.
+- **Mục tiêu:** Không gửi request khi thiếu dữ liệu bắt buộc.
+- **Vai trò:** Tất cả.
+- **Tiền điều kiện:** Đang ở trang login.
+- **Dữ liệu:** username rỗng; password rỗng; username chỉ có khoảng trắng; từng trường rỗng riêng lẻ.
+- **Các bước:** Để trống hoặc nhập khoảng trắng; nhấn nút đăng nhập; kiểm tra thông báo dưới từng trường và Network.
+- **Kết quả mong đợi:** Hiển thị thông báo bắt buộc; không gọi API login; không chuyển trang.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### AUTH-MAN-004 — Đăng xuất (P0)
+
+- **Tên chức năng:** Logout.
+- **Mục tiêu:** Thu hồi phiên phía client và backend.
+- **Vai trò:** Tất cả.
+- **Tiền điều kiện:** Đã đăng nhập.
+- **Dữ liệu:** Không có.
+- **Các bước:** Mở menu tài khoản; nhấn `Đăng xuất`; sau đó dùng nút Back và mở URL trang được bảo vệ.
+- **Kết quả mong đợi:** Chuyển về login; dữ liệu phiên client bị xóa; route được bảo vệ chuyển về login; refresh token được thu hồi hoặc lỗi mạng được xử lý theo thiết kế.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### AUTH-MAN-005 — Đổi mật khẩu lần đầu (P0)
+
+- **Tên chức năng:** Password change gate.
+- **Mục tiêu:** Tài khoản bắt buộc đổi mật khẩu không thể bỏ qua màn hình đổi mật khẩu.
+- **Vai trò:** ADMIN, LECTURER, STUDENT.
+- **Tiền điều kiện:** Tài khoản có `mustChangePassword=true`.
+- **Dữ liệu:** Mật khẩu cũ đúng; mật khẩu mới hợp lệ; xác nhận trùng.
+- **Các bước:** Đăng nhập bằng mật khẩu tạm; thử mở dashboard; mở `Đổi mật khẩu`; nhập ba trường; gửi form; mở lại dashboard.
+- **Kết quả mong đợi:** Route guard giữ người dùng ở trang đổi mật khẩu trước khi đổi; sau thành công truy cập dashboard; phiên/token mới hợp lệ.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### AUTH-MAN-006 — Đổi mật khẩu không hợp lệ (P1)
+
+- **Dữ liệu:** Mật khẩu cũ sai; mật khẩu mới quá ngắn/quá dài; xác nhận không khớp; bỏ trống.
+- **Các bước:** Thử từng bộ dữ liệu trên form `Đổi mật khẩu`.
+- **Kết quả mong đợi:** Thông báo đúng trường; không cập nhật mật khẩu; không làm mất phiên hợp lệ ngoài hành vi backend quy định.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### AUTH-MAN-007 — Token hết hạn và refresh (P0)
+
+- **Dữ liệu:** Access token hết hạn; refresh cookie hợp lệ, sau đó refresh cookie hết hạn.
+- **Các bước:** Gọi một trang/API sau khi token hết hạn; quan sát refresh; lặp lại với refresh không hợp lệ.
+- **Kết quả mong đợi:** Trường hợp đầu refresh một lần và request tiếp tục; trường hợp sau xóa phiên và chuyển login; không lặp refresh vô hạn.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### AUTH-MAN-008 — Tài khoản bị khóa hoặc đổi mật khẩu (P0)
+
+- **Dữ liệu:** Phiên đang hoạt động; Admin khóa tài khoản hoặc đổi mật khẩu/reset password ở phiên khác.
+- **Các bước:** Dùng phiên cũ gọi API được bảo vệ.
+- **Kết quả mong đợi:** Backend từ chối phiên; trả lỗi không xác thực; frontend chuyển login hoặc hiển thị thông báo phù hợp.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### AUTH-MAN-009 — Truy cập trái phép (P0)
+
+- **Dữ liệu:** Chưa đăng nhập; token sai role; token giả hoặc đã sửa claim role.
+- **Các bước:** Truy cập URL admin/lecturer/student tương ứng; gọi API tương ứng bằng DevTools hoặc Postman.
+- **Kết quả mong đợi:** Chưa login trả 401/chuyển login; sai role trả 403; sửa request không vượt qua bảo vệ backend.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+---
+
+## ADMIN — Quản trị
+
+### ADMIN-MAN-001 — Danh sách khoa và tìm kiếm (P1)
+
+- **Tiền điều kiện:** Đăng nhập ADMIN; có khoa test.
+- **Dữ liệu:** Tên/mã khoa tồn tại, không tồn tại, chuỗi rỗng.
+- **Các bước:** Mở `Quản lý khoa`; kiểm tra bảng; nhập từ khóa; xóa từ khóa; chuyển trang nếu có.
+- **Kết quả mong đợi:** Danh sách đúng; kết quả tìm kiếm khớp; không có dữ liệu hiển thị trạng thái rỗng; không lỗi khi từ khóa rỗng.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### ADMIN-MAN-002 — Thêm và sửa khoa (P1)
+
+- **Dữ liệu:** Khoa hợp lệ; mã trùng; tên trùng; trường bắt buộc rỗng; độ dài biên.
+- **Các bước:** Nhấn nút tạo; nhập dữ liệu; lưu; xác nhận trong bảng; mở sửa; thay đổi dữ liệu; lưu lại.
+- **Kết quả mong đợi:** Khoa hợp lệ được lưu và hiển thị; dữ liệu trùng/không hợp lệ bị từ chối; không tạo bản ghi một phần; thông báo thành công/thất bại đúng.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### ADMIN-MAN-003 — Tài khoản giảng viên: lọc, phân trang, xem, thêm, sửa (P1)
+
+- **Dữ liệu:** Giảng viên thuộc nhiều khoa; từ khóa tồn tại/không tồn tại; page size biên.
+- **Các bước:** Mở `Tài khoản giảng viên`; lọc theo từ khóa/khoa/trạng thái; đổi page size; chuyển trang; xem chi tiết; tạo; sửa.
+- **Kết quả mong đợi:** Query đúng bộ lọc; tổng số/trang đúng; CRUD phản ánh trên danh sách; mật khẩu tạm chỉ hiển thị theo thiết kế và không bị cache.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### ADMIN-MAN-004 — Tài khoản sinh viên: lọc, phân trang, xem, thêm, sửa (P1)
+
+- **Dữ liệu:** Sinh viên thuộc lớp/khoa; mã sinh viên hoặc username trùng; dữ liệu bắt buộc thiếu.
+- **Các bước:** Thực hiện tương tự màn hình sinh viên; kiểm tra dữ liệu sau refresh và trên chi tiết.
+- **Kết quả mong đợi:** Dữ liệu được lưu đúng; lỗi trùng/validation rõ ràng; phân trang và lọc không làm mất bộ lọc ngoài ý muốn.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### ADMIN-MAN-005 — Khóa/mở khóa tài khoản (P0)
+
+- **Dữ liệu:** Tài khoản active và inactive.
+- **Các bước:** Chọn tài khoản; nhấn khóa; đăng nhập bằng tài khoản đó; mở khóa; đăng nhập lại.
+- **Kết quả mong đợi:** Trạng thái cập nhật; tài khoản bị khóa không đăng nhập/không dùng phiên cũ; sau mở khóa hoạt động lại theo chính sách.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### ADMIN-MAN-006 — Đặt lại mật khẩu (P1)
+
+- **Dữ liệu:** User tồn tại; user không tồn tại; user đang có dữ liệu liên quan.
+- **Các bước:** Nhấn reset password; ghi nhận mật khẩu tạm nếu hệ thống hiển thị một lần; đăng nhập bằng mật khẩu tạm; kiểm tra bắt buộc đổi mật khẩu.
+- **Kết quả mong đợi:** Reset thành công đúng user; ID không tồn tại báo lỗi; phiên cũ bị vô hiệu nếu backend quy định; không lộ mật khẩu ở request/log.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### ADMIN-MAN-007 — Tạo và sửa lớp chuyên đề (P1)
+
+- **Dữ liệu:** Lớp hợp lệ; tên/mã trùng; thiếu trường; năm học/thời gian biên.
+- **Các bước:** Mở `Lớp chuyên đề`; tạo; xác nhận danh sách; mở chi tiết; sửa; refresh.
+- **Kết quả mong đợi:** CRUD thành công với dữ liệu hợp lệ; trùng/thiếu bị từ chối; dữ liệu sau refresh giữ nguyên.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### ADMIN-MAN-008 — Phân công giảng viên phụ trách (P0)
+
+- **Dữ liệu:** Lecturer hợp lệ; ID lecturer không tồn tại; lớp không tồn tại; phân công lại.
+- **Các bước:** Mở chi tiết lớp; chọn giảng viên; lưu; kiểm tra chi tiết bằng ADMIN và tài khoản lecturer.
+- **Kết quả mong đợi:** Phân công đúng lớp; ID không hợp lệ bị từ chối; giảng viên khác không xem được lớp nếu không được phân công.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### ADMIN-MAN-009 — Vòng đời lớp: mở, khóa, mở khóa, đóng (P0)
+
+- **Dữ liệu:** Lớp ở từng trạng thái; thao tác lặp; ID không tồn tại.
+- **Các bước:** Thực hiện action tương ứng trên chi tiết lớp; refresh; thử thao tác học viên/giảng viên theo trạng thái.
+- **Kết quả mong đợi:** Chỉ transition hợp lệ được chấp nhận; transition sai bị từ chối; trạng thái hiển thị nhất quán ở mọi vai trò.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### ADMIN-MAN-010 — Thêm/xóa sinh viên khỏi lớp (P0)
+
+- **Dữ liệu:** Student hợp lệ; student trùng; student đã thuộc lớp khác; ID không tồn tại; danh sách rỗng.
+- **Các bước:** Mở danh sách sinh viên của lớp; thêm một hoặc nhiều sinh viên; thử trùng; xóa sinh viên; kiểm tra tài khoản sinh viên và refresh.
+- **Kết quả mong đợi:** Dữ liệu liên kết đúng; không tạo bản ghi trùng; xóa bị chặn hoặc xử lý đúng nếu có dữ liệu phụ thuộc; lỗi từng ID được báo rõ.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+---
+
+## LECTURER — Giảng viên
+
+### LECTURER-MAN-001 — Danh sách lớp được phân công (P0)
+
+- **Tiền điều kiện:** Lecturer được phân công một lớp và không được phân công lớp khác.
+- **Các bước:** Đăng nhập; mở `Lớp của tôi`; lọc/tìm kiếm; mở chi tiết lớp được phân công; thử URL lớp khác.
+- **Kết quả mong đợi:** Chỉ thấy lớp được cấp quyền; lớp khác trả 403/404 theo thiết kế; dữ liệu lớp đúng.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### LECTURER-MAN-002 — Xem nhóm sinh viên và thành viên
+
+- **Dữ liệu:** Lớp có nhóm rỗng, nhóm đủ thành viên, nhóm có trưởng nhóm.
+- **Các bước:** Mở chi tiết lớp; chọn tab `Nhóm`; tìm kiếm/lọc; mở nhóm; kiểm tra vai trò và thành viên.
+- **Kết quả mong đợi:** Thông tin nhóm đúng; không lộ nhóm ngoài lớp; trạng thái rỗng hiển thị rõ.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### LECTURER-MAN-003 — Xử lý yêu cầu chủ đề
+
+- **Dữ liệu:** Request pending, approved, rejected; request thiếu dữ liệu; topic hết chỗ.
+- **Các bước:** Mở tab `Yêu cầu`; xem chi tiết; thực hiện action được hiển thị; refresh; kiểm tra trạng thái phía student.
+- **Kết quả mong đợi:** Chỉ action hợp lệ theo trạng thái; trạng thái cập nhật đồng bộ; request trùng/hết chỗ bị từ chối với thông báo.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### LECTURER-MAN-004 — Quản lý chủ đề và gợi ý chủ đề
+
+- **Dữ liệu:** Topic hợp lệ; trùng mã; topic không đủ trường; kết quả gợi ý rỗng.
+- **Các bước:** Mở tab `Chủ đề`; tạo/sửa nếu capability hiển thị; dùng tìm kiếm; gọi chức năng gợi ý nếu có; kiểm tra chi tiết.
+- **Kết quả mong đợi:** Chỉ chức năng backend cấp quyền được hiển thị và thực hiện; dữ liệu trùng/không hợp lệ bị từ chối.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### LECTURER-MAN-005 — Theo dõi và cập nhật tiến độ
+
+- **Dữ liệu:** Assignment NOT_STARTED, IN_PROGRESS, COMPLETED; transition hợp lệ và không hợp lệ; request đồng thời.
+- **Các bước:** Mở nhóm/assignment; xem lịch sử; nhập nội dung tiến độ nếu được cấp; cập nhật status; thử cập nhật lại với status cũ.
+- **Kết quả mong đợi:** Chỉ transition backend cho phép được chấp nhận; lịch sử và người cập nhật đúng; conflict 409 được thông báo và dữ liệu được reload.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+---
+
+## STUDENT — Sinh viên
+
+### STUDENT-MAN-001 — Danh sách và chi tiết lớp
+
+- **Tiền điều kiện:** Student thuộc lớp mở.
+- **Các bước:** Đăng nhập; mở `Lớp của tôi`; tìm kiếm/chọn lớp; mở chi tiết; refresh.
+- **Kết quả mong đợi:** Chỉ thấy lớp được tham gia; thông tin lớp và quyền thao tác đúng trạng thái lớp.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### STUDENT-MAN-002 — Xem danh mục chủ đề
+
+- **Dữ liệu:** Topic available, topic đã hết chỗ, topic ngoài thời gian đăng ký, danh mục rỗng.
+- **Các bước:** Mở chủ đề của lớp; tìm kiếm/lọc; xem chi tiết từng topic.
+- **Kết quả mong đợi:** Hiển thị đúng trạng thái/capability; topic không còn đăng ký không có action đăng ký.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### STUDENT-MAN-003 — Gửi yêu cầu đăng ký chủ đề (P0)
+
+- **Dữ liệu:** Topic còn chỗ; topic hết chỗ; topic ngoài thời gian; gửi trùng; student đã có request khác.
+- **Các bước:** Chọn topic; nhấn đăng ký/gửi yêu cầu; xác nhận; lặp request; kiểm tra danh sách request và chi tiết.
+- **Kết quả mong đợi:** Request hợp lệ được tạo; request trùng/hết chỗ/ngoài thời gian bị từ chối; không tạo duplicate.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### STUDENT-MAN-004 — Tạo/tham gia nhóm và vai trò trưởng nhóm (P0)
+
+- **Dữ liệu:** Tạo nhóm hợp lệ; tên trùng; nhóm quá số thành viên; student đã thuộc nhóm; xóa trưởng nhóm.
+- **Các bước:** Mở `Nhóm của tôi`; tạo nhóm; mời/thêm thành viên; thử thêm vượt giới hạn; thử tham gia nhóm thứ hai; thử rời nhóm khi là trưởng.
+- **Kết quả mong đợi:** Backend bảo vệ invariant nhóm; thao tác vi phạm bị từ chối; vai trò trưởng nhóm không bị mất trái quy tắc; giao diện reload đúng.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### STUDENT-MAN-005 — Gửi lời mời thành viên
+
+- **Dữ liệu:** Student cùng lớp chưa thuộc nhóm; student đã thuộc nhóm; chính mình; lời mời trùng; ID không tồn tại.
+- **Các bước:** Chọn thành viên; gửi lời mời; gửi lại; kiểm tra danh sách lời mời đi.
+- **Kết quả mong đợi:** Lời mời hợp lệ hiển thị; duplicate/không hợp lệ bị từ chối; không mời được người ngoài phạm vi.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### STUDENT-MAN-006 — Nhận, chấp nhận, từ chối lời mời
+
+- **Dữ liệu:** Lời mời pending; lời mời hết hạn; lời mời đã xử lý; nhóm đã đủ chỗ.
+- **Các bước:** Mở `Lời mời của tôi`; xem chi tiết; chấp nhận; lặp với nhóm đầy; từ chối lời mời khác.
+- **Kết quả mong đợi:** Trạng thái cập nhật một lần; chấp nhận cạnh tranh chỗ cuối chỉ một request thành công; dữ liệu nhóm và thông báo đồng bộ.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### STUDENT-MAN-007 — Theo dõi nhóm và tiến độ
+
+- **Dữ liệu:** Nhóm chưa bắt đầu, đang thực hiện, hoàn thành; lịch sử rỗng và có nhiều trang.
+- **Các bước:** Mở `Nhóm của tôi`; xem assignment; xem lịch sử tiến độ; chuyển trang; thử thao tác khi không phải leader.
+- **Kết quả mong đợi:** Status/timeline đúng; phân quyền action đúng capability; dữ liệu sau refresh không mất.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### STUDENT-MAN-008 — Hủy/rời nhóm và chuyển trưởng nhóm
+
+- **Dữ liệu:** Member có quyền leave; leader có thành viên khác; nhóm chỉ còn leader; conflict đồng thời.
+- **Các bước:** Thử rời nhóm; leader chuyển trưởng; refresh; thử xóa/chuyển người không hợp lệ.
+- **Kết quả mong đợi:** Chỉ action backend cho phép thành công; không để nhóm ở trạng thái thiếu trưởng trái quy tắc; conflict reload dữ liệu mới.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+---
+
+## TOPIC PERIOD — Đợt đăng ký chủ đề
+
+### TOPICPERIOD-MAN-001 — Danh sách đợt đăng ký (P1)
+
+- **Tên chức năng:** Xem danh sách đợt đăng ký chủ đề.
+- **Mục tiêu:** Xác nhận các đợt hiện có, trạng thái và thời gian được hiển thị đúng.
+- **Vai trò:** Vai trò được router cấp quyền cho màn hình đợt đăng ký.
+- **Tiền điều kiện:** Có đợt đang mở, đã đóng và danh sách rỗng ở các fixture khác nhau.
+- **Dữ liệu:** Đợt có thời gian bắt đầu/kết thúc hợp lệ; ID không tồn tại.
+- **Các bước:** Mở màn hình danh sách đợt; kiểm tra trạng thái/thời gian; tìm kiếm hoặc lọc nếu giao diện hiển thị; mở một đợt; thử URL ID không tồn tại.
+- **Kết quả mong đợi:** Danh sách và trạng thái đúng theo API; ID không tồn tại được xử lý bằng empty/error state; không lộ dữ liệu ngoài quyền.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### TOPICPERIOD-MAN-002 — Tạo và sửa đợt đăng ký (P1)
+
+- **Tên chức năng:** Tạo/cập nhật đợt đăng ký.
+- **Mục tiêu:** Kiểm tra validation thời gian và lưu dữ liệu.
+- **Vai trò:** Vai trò được router cấp quyền cho màn hình tạo/chi tiết.
+- **Tiền điều kiện:** Có quyền thao tác và lớp test phù hợp.
+- **Dữ liệu:** Tên hợp lệ; thời gian bắt đầu trước kết thúc; thiếu trường; thời gian đảo ngược; request trùng.
+- **Các bước:** Mở màn hình tạo; nhập từng bộ dữ liệu; nhấn `Lưu`; mở chi tiết bản ghi; sửa; refresh.
+- **Kết quả mong đợi:** Dữ liệu hợp lệ được lưu; dữ liệu thiếu/đảo thời gian/trùng bị từ chối; chi tiết và danh sách đồng bộ.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+## COMMON — Hồ sơ, thông báo, giao diện và lỗi
+
+### COMMON-MAN-001 — Hồ sơ cá nhân (P1)
+
+- **Vai trò:** Tất cả.
+- **Dữ liệu:** Tên/email/phone hợp lệ; thiếu và sai định dạng; giá trị quá dài.
+- **Các bước:** Mở `Hồ sơ cá nhân`; sửa; lưu; refresh; đăng nhập lại.
+- **Kết quả mong đợi:** Dữ liệu hợp lệ được lưu; validation rõ; không thay đổi trường ngoài quyền; dữ liệu nhất quán backend/frontend.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### COMMON-MAN-006 — Dashboard và điều hướng theo role (P1)
+
+- **Tên chức năng:** Dashboard và menu theo vai trò.
+- **Mục tiêu:** Xác nhận route home và menu hiển thị đúng role, không dùng menu làm cơ chế bảo mật duy nhất.
+- **Vai trò:** ADMIN, LECTURER, STUDENT.
+- **Tiền điều kiện:** Có một tài khoản active cho mỗi role.
+- **Dữ liệu:** Ba role; user chưa đăng nhập; user `mustChangePassword`.
+- **Các bước:** Đăng nhập từng role; kiểm tra URL dashboard và menu; mở trực tiếp URL của role khác; thử mở dashboard khi chưa login và khi phải đổi mật khẩu.
+- **Kết quả mong đợi:** Mỗi role được điều hướng đúng; menu không hiện chức năng ngoài role; backend/guard vẫn từ chối URL trái phép; `mustChangePassword` được áp dụng.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### COMMON-MAN-002 — Thông báo đọc/chưa đọc (P1)
+
+- **Vai trò:** Tất cả.
+- **Dữ liệu:** Không có thông báo; một thông báo; nhiều thông báo; thông báo đã đọc.
+- **Các bước:** Mở `Thông báo`; kiểm tra badge; mở từng thông báo; refresh; kiểm tra trạng thái.
+- **Kết quả mong đợi:** Danh sách và số chưa đọc đúng; đánh dấu đọc cập nhật backend; trạng thái giữ sau refresh.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### COMMON-MAN-003 — API lỗi, timeout, 401, 403, 404, 409, 429, 500 (P0)
+
+- **Dữ liệu:** Dùng DevTools/Proxy hoặc fixture môi trường test để tạo từng status.
+- **Các bước:** Thực hiện request tương ứng; kiểm tra toast/alert; thử retry; kiểm tra URL sau 401/403.
+- **Kết quả mong đợi:** Thông báo đúng mã lỗi; 401 xử lý phiên; 403 không cho thao tác; 409 reload dữ liệu; 429 không spam request; 500 không lộ stack trace.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### COMMON-MAN-004 — Responsive desktop/mobile (P2)
+
+- **Dữ liệu:** Viewport 1440x900, 1024x768, 390x844.
+- **Các bước:** Mở từng nhóm màn hình; thay đổi viewport; mở menu; nhập form; cuộn bảng; chụp ảnh.
+- **Kết quả mong đợi:** Không tràn nội dung; nút chính thao tác được; bảng/form không che dữ liệu; không có lỗi console nghiêm trọng.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+### COMMON-MAN-005 — Không có dữ liệu, phân trang và lọc (P2)
+
+- **Dữ liệu:** Dataset rỗng; đúng 1 trang; nhiều trang; page/pageSize không hợp lệ.
+- **Các bước:** Lọc không kết quả; đổi page size; chuyển trang cuối/đầu; xóa bộ lọc.
+- **Kết quả mong đợi:** Empty state rõ; tổng số đúng; không gọi trang ngoài phạm vi; bộ lọc và danh sách đồng bộ.
+- **Kết quả thực tế:** 
+- **Trạng thái:** 
+- **Ghi chú/ảnh:** 
+
+---
+
+## Tổng hợp test case
+
+| Module | P0 | P1 | P2 | Tổng |
+|---|---:|---:|---:|---:|
+| Authentication/Authorization | 8 | 1 | 0 | 9 |
+| ADMIN | 4 | 6 | 0 | 10 |
+| LECTURER | 1 | 4 | 0 | 5 |
+| STUDENT | 4 | 4 | 0 | 8 |
+| Topic period | 0 | 2 | 0 | 2 |
+| Common/UI/Error | 1 | 3 | 2 | 6 |
+| **Tổng cộng** | **18** | **22** | **2** | **42** |

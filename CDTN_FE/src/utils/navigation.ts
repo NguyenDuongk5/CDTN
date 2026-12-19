@@ -1,5 +1,5 @@
 import { markRaw, type Component } from 'vue'
-import { Avatar, Key, Message, OfficeBuilding, Odometer, School, User, UserFilled } from '@element-plus/icons-vue'
+import { Avatar, Key, Message, OfficeBuilding, Odometer, School, UserFilled } from '@element-plus/icons-vue'
 import type { UserRole } from '@/api/types'
 import { homePathFor } from './roles'
 
@@ -37,7 +37,7 @@ export function menuFor(role: UserRole | null, mustChangePassword: boolean): Men
     ...lecturer,
     ...student,
     ...(role === 'STUDENT' ? [{ path: '/student/invitations', label: 'Lời mời của tôi', icon: markRaw(Message) }] : []),
-    { path: '/profile', label: 'Hồ sơ cá nhân', icon: markRaw(User) },
-    changePassword,
+    //{ path: '/profile', label: 'Hồ sơ cá nhân', icon: markRaw(User) },
+    //changePassword,
   ]
 }

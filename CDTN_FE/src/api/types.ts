@@ -352,16 +352,22 @@ export interface ClassListQuery {
 }
 
 export interface ClassStudentDto {
-  studentId: number
-  username: string
-  fullName: string
-  studentCode: string
-  administrativeClass: string | null
-  major: string | null
-  cohort: string | null
-  isActive: boolean
-  addedAt: string
-  inGroup: boolean
+    studentId: number
+    username: string
+    fullName: string
+    studentCode: string
+    administrativeClass: string | null
+    major: string | null
+    cohort: string | null
+    isActive: boolean
+    addedAt: string
+    inGroup: boolean
+    groupId: number | null
+    groupName: string | null
+    groupStatus: string | null
+    leaderStudentId: number | null
+    leaderName: string | null
+    isLeader: boolean
 }
 
 export interface AddStudentsResult {
@@ -533,6 +539,32 @@ export interface SubmitTopicProposalPayload {
   field: string | null
   difficulty: TopicDifficulty | null
   studentNote: string | null
+}
+
+// ---------- AI gợi ý chủ đề: khớp CDTN.BLL/AI/TopicSuggestionModels.cs ----------
+export interface TopicSuggestionRequest {
+  field: string | null
+  technologies: string | null
+  difficulty: TopicDifficulty | null
+  initialIdea: string | null
+  problemStatement: string | null
+  additionalRequirements: string | null
+}
+
+export interface TopicSuggestion {
+  title: string
+  description: string
+  objective: string
+  expectedFunctions: string[]
+  technologies: string[]
+  scope: string
+  difficulty: TopicDifficulty
+}
+
+export interface TopicSuggestionResponse {
+  suggestions: TopicSuggestion[]
+  generatedAt: string
+  correlationId: string
 }
 
 export interface StudentTopicRequestDto {
@@ -860,4 +892,37 @@ export interface StudentGroupListQuery {
   keyword?: string
   hasTopic?: boolean
   progress?: ProgressStatus
+}
+
+export interface DashboardClassOption {
+  id: number
+  code: string
+  name: string
+  status: ClassStatus
+}
+
+export interface ClassStatusStatistics {
+  total: number
+  draft: number
+  open: number
+  locked: number
+  closed: number
+}
+
+export interface AssignmentProgressStatistics {
+  total: number
+  notStarted: number
+  inProgress: number
+  suspended: number
+  completed: number
+}
+
+export interface DashboardStatistics {
+  appliedClassId: number | null
+  classes: DashboardClassOption[]
+  classCounts: ClassStatusStatistics
+  topicCount: number
+  pendingRequestCount: number
+  activeStudentGroupCount: number
+  assignmentCounts: AssignmentProgressStatistics
 }

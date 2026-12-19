@@ -1,3 +1,4 @@
+using CDTN.BLL.AI;
 using CDTN.BLL.Common;
 using CDTN.BLL.Students;
 using Microsoft.AspNetCore.Authorization;
@@ -10,7 +11,10 @@ namespace CDTN.API.Controllers;
 [Authorize(Roles = "STUDENT")]
 [Produces("application/json")]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public sealed class StudentController(IStudentClassService classes, IStudentInvitationService invitations) : ControllerBase
+public sealed class StudentController(
+    IStudentClassService classes,
+    IStudentInvitationService invitations,
+    ITopicSuggestionService aiSuggestions) : ControllerBase
 {
     [HttpGet("classes")]
     public async Task<ActionResult<ApiResponse<PagedResult<StudentClassDto>>>> ListClasses(
@@ -126,6 +130,12 @@ public sealed class StudentController(IStudentClassService classes, IStudentInvi
         StatusCode(StatusCodes.Status201Created, ApiResponse<StudentTopicRequestDto>.Ok(
             await classes.SubmitRegistrationAsync(classId, groupId, topicId, request, ct),
             "Đã gửi yêu cầu đăng ký chủ đề."));
+
+    [HttpPost("classes/{classId:int}/lecturer-groups/{groupId:int}/ai/topic-suggestions")]
+    public async Task<ActionResult<ApiResponse<TopicSuggestionResponse>>> GenerateTopicSuggestions(
+        int classId, int groupId, TopicSuggestionRequest request, CancellationToken ct) =>
+        Ok(ApiResponse<TopicSuggestionResponse>.Ok(
+            await aiSuggestions.GenerateAsync(classId, groupId, request, ct)));
 
     [HttpPost("classes/{classId:int}/lecturer-groups/{groupId:int}/proposals")]
     public async Task<ActionResult<ApiResponse<StudentTopicRequestDto>>> SubmitProposal(

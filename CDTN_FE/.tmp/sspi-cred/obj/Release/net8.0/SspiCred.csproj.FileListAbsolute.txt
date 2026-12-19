@@ -1,0 +1,15 @@
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\obj\Release\net8.0\SspiCred.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\obj\Release\net8.0\SspiCred.AssemblyInfoInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\obj\Release\net8.0\SspiCred.AssemblyInfo.cs
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\obj\Release\net8.0\SspiCred.csproj.CoreCompileInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\obj\Release\net8.0\SspiCred.sourcelink.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\bin\Release\net8.0\SspiCred.exe
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\bin\Release\net8.0\SspiCred.deps.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\bin\Release\net8.0\SspiCred.runtimeconfig.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\bin\Release\net8.0\SspiCred.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\bin\Release\net8.0\SspiCred.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\obj\Release\net8.0\SspiCred.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\obj\Release\net8.0\refint\SspiCred.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\obj\Release\net8.0\SspiCred.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\obj\Release\net8.0\SspiCred.genruntimeconfig.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sspi-cred\obj\Release\net8.0\ref\SspiCred.dll

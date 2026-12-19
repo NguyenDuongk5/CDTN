@@ -1,4 +1,4 @@
-using CDTN.BLL.Common;
+﻿using CDTN.BLL.Common;
 using CDTN.DAL;
 using CDTN.DAL.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -18,41 +18,48 @@ public sealed class DashboardService(AppDbContext db, ICurrentUser user, IClassV
             throw AppException.Forbidden(ErrorCodes.Forbidden, "Bạn không có quyền xem thống kê này.");
 
         var visible = await classView.VisibleClassesAsync(ct: ct);
+        var classOptions = await visible.OrderByDescending(c => c.CreatedAt).ThenByDescending(c => c.Id)
+            .Select(c => new DashboardClassOption(c.Id, c.Code, c.Name, c.Status)).ToListAsync(ct);
+
         if (query.ClassId is not null)
         {
-            if (!await visible.AnyAsync(c => c.Id == query.ClassId.Value, ct))
+            if (classOptions.All(c => c.Id != query.ClassId.Value))
                 throw AppException.NotFound(ErrorCodes.NotFound, "Không tìm thấy lớp chuyên đề hoặc bạn không được cấp quyền truy cập.");
             visible = visible.Where(c => c.Id == query.ClassId.Value);
         }
 
-        var classes = await visible.OrderByDescending(c => c.CreatedAt).ThenByDescending(c => c.Id)
-            .Select(c => new DashboardClassOption(c.Id, c.Code, c.Name, c.Status)).ToListAsync(ct);
-        var classIds = classes.Select(c => c.Id).ToArray();
+        var selectedClasses = query.ClassId is null
+            ? classOptions
+            : classOptions.Where(c => c.Id == query.ClassId.Value).ToList();
+        var classIds = selectedClasses.Select(c => c.Id).ToArray();
         var classCounts = new ClassStatusStatistics(
-            classes.Count,
-            classes.Count(c => c.Status == ClassStatus.Draft),
-            classes.Count(c => c.Status == ClassStatus.Open),
-            classes.Count(c => c.Status == ClassStatus.Locked),
-            classes.Count(c => c.Status == ClassStatus.Closed));
+            selectedClasses.Count,
+            selectedClasses.Count(c => c.Status == ClassStatus.Draft),
+            selectedClasses.Count(c => c.Status == ClassStatus.Open),
+            selectedClasses.Count(c => c.Status == ClassStatus.Locked),
+            selectedClasses.Count(c => c.Status == ClassStatus.Closed));
 
         if (classIds.Length == 0)
-            return new(query.ClassId, classes, classCounts, 0, 0, 0, new(0, 0, 0, 0, 0));
+            return new(query.ClassId, classOptions, classCounts, 0, 0, 0, new(0, 0, 0, 0, 0));
 
-        IQueryable<int> accessibleLecturerGroupIds;
         int[] mainClassIds;
+        int[] accessibleLecturerGroupIds;
         if (user.Role == UserRole.Admin)
         {
             mainClassIds = classIds;
-            accessibleLecturerGroupIds = db.LecturerGroups.Where(g => classIds.Contains(g.ClassId)).Select(g => g.Id);
+            accessibleLecturerGroupIds = await db.LecturerGroups.AsNoTracking()
+                .Where(g => classIds.Contains(g.ClassId)).Select(g => g.Id).Distinct().ToArrayAsync(ct);
         }
         else
         {
             mainClassIds = await db.TopicClasses.AsNoTracking()
                 .Where(c => classIds.Contains(c.Id) && c.MainLecturerId == user.UserId)
                 .Select(c => c.Id).ToArrayAsync(ct);
-            accessibleLecturerGroupIds = db.LecturerGroups.Where(g => classIds.Contains(g.ClassId)
-                && (mainClassIds.Contains(g.ClassId) || (g.IsActive && g.Members.Any(m => m.LecturerId == user.UserId))))
-                .Select(g => g.Id);
+            accessibleLecturerGroupIds = await db.LecturerGroups.AsNoTracking()
+                .Where(g => classIds.Contains(g.ClassId)
+                    && (mainClassIds.Contains(g.ClassId)
+                        || (g.IsActive && g.Members.Any(m => m.LecturerId == user.UserId))))
+                .Select(g => g.Id).Distinct().ToArrayAsync(ct);
         }
 
         var topics = db.Topics.AsNoTracking().Where(t => accessibleLecturerGroupIds.Contains(t.LecturerGroupId));
@@ -77,6 +84,6 @@ public sealed class DashboardService(AppDbContext db, ICurrentUser user, IClassV
             progress.Sum(x => x.Count), Count(ProgressStatus.NotStarted), Count(ProgressStatus.InProgress),
             Count(ProgressStatus.Suspended), Count(ProgressStatus.Completed));
 
-        return new(query.ClassId, classes, classCounts, topicCount, pendingRequestCount, activeStudentGroupCount, assignmentCounts);
+        return new(query.ClassId, classOptions, classCounts, topicCount, pendingRequestCount, activeStudentGroupCount, assignmentCounts);
     }
 }

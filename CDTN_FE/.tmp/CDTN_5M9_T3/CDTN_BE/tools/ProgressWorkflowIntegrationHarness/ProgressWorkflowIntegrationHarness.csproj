@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>8b756c61-4684-475d-9cf8-bb38ff5c1d74</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\CDTN.BLL\CDTN.BLL.csproj" />
+    <ProjectReference Include="..\..\CDTN.DAL\CDTN.DAL.csproj" />
+  </ItemGroup>
+</Project>

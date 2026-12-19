@@ -262,23 +262,98 @@ public sealed class ClassService : IClassService
     }
 
     // ---------- Sinh viên trong lớp ----------
-    public async Task<PagedResult<ClassStudentDto>> ListStudentsAsync(int classId, ClassStudentListQuery q, CancellationToken ct = default)
+
+    public async Task<PagedResult<ClassStudentDto>> ListStudentsAsync(
+        int classId,
+        ClassStudentListQuery q,
+        CancellationToken ct = default)
     {
         await EnsureClassExistsAsync(classId, ct);
-        var query = db.ClassStudents.AsNoTracking().Where(cs => cs.ClassId == classId && cs.RemovedAt == null);
-        if (q.SafeKeyword is { } k)
-            query = query.Where(cs => cs.Student.StudentCode.Contains(k) || cs.Student.User.FullName.Contains(k)
-                                      || cs.Student.User.Username.Contains(k));
 
+        var query = db.ClassStudents
+            .AsNoTracking()
+            .Where(cs => cs.ClassId == classId && cs.RemovedAt == null);
+
+        // Giữ nguyên chức năng tìm kiếm hiện tại.
+        if (q.SafeKeyword is { } k)
+        {
+            query = query.Where(cs =>
+                cs.Student.StudentCode.Contains(k) ||
+                cs.Student.User.FullName.Contains(k) ||
+                cs.Student.User.Username.Contains(k));
+        }
+
+        // Tổng số sinh viên sau khi lọc.
         var total = await query.CountAsync(ct);
-        var items = await query.OrderBy(cs => cs.Student.User.FullName).ThenBy(cs => cs.StudentId)
-            .Skip((q.SafePage - 1) * q.SafePageSize).Take(q.SafePageSize)
-            .Select(cs => new ClassStudentDto(cs.StudentId, cs.Student.User.Username, cs.Student.User.FullName,
-                cs.Student.StudentCode, cs.Student.AdministrativeClass, cs.Student.Major, cs.Student.Cohort,
-                cs.Student.User.IsActive, cs.AddedAt,
-                db.StudentGroupMembers.Any(m => m.ClassId == classId && m.StudentId == cs.StudentId && m.LeftAt == null)))
+
+        // Lấy sinh viên và thông tin nhóm tương ứng.
+        var rows = await query
+            .OrderBy(cs => cs.Student.User.FullName)
+            .ThenBy(cs => cs.StudentId)
+            .Skip((q.SafePage - 1) * q.SafePageSize)
+            .Take(q.SafePageSize)
+            .Select(cs => new
+            {
+                cs.StudentId,
+                Username = cs.Student.User.Username,
+                FullName = cs.Student.User.FullName,
+                cs.Student.StudentCode,
+                cs.Student.AdministrativeClass,
+                cs.Student.Major,
+                cs.Student.Cohort,
+                IsActive = cs.Student.User.IsActive,
+                cs.AddedAt,
+
+                Group = db.StudentGroupMembers
+                    .Where(m =>
+                        m.ClassId == classId &&
+                        m.StudentId == cs.StudentId &&
+                        m.LeftAt == null)
+                    .Select(m => new
+                    {
+                        GroupId = m.GroupId,
+                        GroupName = m.Group.Name,
+                        GroupStatus = m.Group.Status,
+                        LeaderStudentId = m.Group.LeaderStudentId,
+
+                        LeaderName = db.Users
+                            .Where(u => u.Id == m.Group.LeaderStudentId)
+                            .Select(u => u.FullName)
+                            .FirstOrDefault()
+                    })
+                    .FirstOrDefault()
+            })
             .ToListAsync(ct);
-        return new PagedResult<ClassStudentDto>(items, total, q.SafePage, q.SafePageSize);
+
+        // Chuyển kết quả sang DTO.
+        var items = rows.Select(row =>
+            new ClassStudentDto(
+                row.StudentId,
+                row.Username,
+                row.FullName,
+                row.StudentCode,
+                row.AdministrativeClass,
+                row.Major,
+                row.Cohort,
+                row.IsActive,
+                row.AddedAt,
+
+                row.Group != null,
+                row.Group?.GroupId,
+                row.Group?.GroupName,
+                row.Group?.GroupStatus,
+                row.Group?.LeaderStudentId,
+                row.Group?.LeaderName,
+
+                row.Group?.LeaderStudentId == row.StudentId
+            ))
+            .ToList();
+
+        return new PagedResult<ClassStudentDto>(
+            items,
+            total,
+            q.SafePage,
+            q.SafePageSize);
     }
 
     public async Task<AddStudentsResult> AddStudentsAsync(int classId, IReadOnlyCollection<int> studentIds, CancellationToken ct = default)

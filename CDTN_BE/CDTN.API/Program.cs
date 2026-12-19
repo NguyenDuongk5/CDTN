@@ -1,8 +1,11 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using CDTN.API;
 using CDTN.API.Infrastructure;
+using CDTN.API.Infrastructure.AI;
 using CDTN.API.Middleware;
 using CDTN.BLL;
+using CDTN.BLL.AI;
 using CDTN.BLL.Auth;
 using CDTN.BLL.Common;
 using CDTN.BLL.Seed;
@@ -37,13 +40,38 @@ if (!jwt.HasValidSigningKey)
 
 builder.Services.Configure<JwtOptions>(config.GetSection(JwtOptions.Section));
 builder.Services.Configure<SeedOptions>(config.GetSection(SeedOptions.Section));
+builder.Services.PostConfigure<SeedOptions>(options =>
+{
+    // Production giữ hành vi seeder hiện có; Development phải bật rõ ràng trong cấu hình.
+    if (!builder.Environment.IsDevelopment()) options.AllowAdminCreation = true;
+});
+builder.Services.Configure<ReservationExpirationWorkerOptions>(config.GetSection(ReservationExpirationWorkerOptions.Section));
 builder.Services.Configure<AuthCookieOptions>(config.GetSection(AuthCookieOptions.Section));
 builder.Services.Configure<CorsSettings>(config.GetSection(CorsSettings.Section));
+builder.Services.Configure<AiOptions>(config.GetSection(AiOptions.Section));
 
 // ---- Các lớp BLL + DAL ----
 builder.Services.AddBusinessLayer(connectionString);
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+builder.Services.AddHttpClient<OpenAiTopicSuggestionProvider>((sp, client) =>
+{
+    var ai = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<AiOptions>>().Value;
+    if (Uri.TryCreate(ai.BaseUrl, UriKind.Absolute, out var baseUri)) client.BaseAddress = baseUri;
+    client.Timeout = Timeout.InfiniteTimeSpan;
+});
+builder.Services.AddHttpClient<GeminiTopicSuggestionProvider>((sp, client) =>
+{
+    var ai = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<AiOptions>>().Value;
+    if (Uri.TryCreate(ai.BaseUrl, UriKind.Absolute, out var baseUri)) client.BaseAddress = baseUri;
+    client.Timeout = Timeout.InfiniteTimeSpan;
+});
+builder.Services.AddScoped<IAiSuggestionProvider>(sp =>
+{
+    var ai = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<AiOptions>>().Value;
+    return AiSuggestionProviderFactory.Create(sp, ai.Provider);
+});
+builder.Services.AddSingleton<MockTopicSuggestionProvider>();
 
 // ---- Xác thực JWT ----
 builder.Services

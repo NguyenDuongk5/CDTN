@@ -1,12 +1,28 @@
 using CDTN.BLL.Reservations;
+using Microsoft.Extensions.Options;
 
 namespace CDTN.API;
 
+public sealed class ReservationExpirationWorkerOptions
+{
+    public const string Section = "Reservations:ExpirationWorker";
+    public bool Enabled { get; set; } = true;
+}
+
 public sealed class ReservationExpirationWorker(
-    IServiceScopeFactory scopes, ILogger<ReservationExpirationWorker> logger) : BackgroundService
+    IServiceScopeFactory scopes,
+    IOptions<ReservationExpirationWorkerOptions> options,
+    IWebHostEnvironment environment,
+    ILogger<ReservationExpirationWorker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        if (environment.IsDevelopment() && !options.Value.Enabled)
+        {
+            logger.LogInformation("Reservation expiration worker is disabled in Development.");
+            return;
+        }
+
         using var timer = new PeriodicTimer(TimeSpan.FromMinutes(1));
         do
         {

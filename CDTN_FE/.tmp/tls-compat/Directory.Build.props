@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>obj\$(ConnectorVersion)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin\$(ConnectorVersion)\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

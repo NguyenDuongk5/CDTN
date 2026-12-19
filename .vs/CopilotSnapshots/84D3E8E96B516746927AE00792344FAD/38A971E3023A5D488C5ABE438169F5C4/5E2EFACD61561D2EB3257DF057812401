@@ -1,0 +1,72 @@
+﻿# Dữ liệu chuẩn bị cho Manual Testing CDTN
+
+## Nguyên tắc an toàn
+
+- Chỉ dùng database test được cấp cho môi trường QA; không dùng `ConnectionStrings:Default` trỏ production.
+- Không ghi password thật vào Git, ảnh chụp hoặc ticket.
+- Các tài khoản dưới đây là dữ liệu mẫu cần tạo bằng seed/fixture của môi trường test; mật khẩu chỉ ghi trong password manager hoặc trao đổi trực tiếp với người thực thi.
+- Sau mỗi đợt test, ghi lại ID dữ liệu đã tạo để dọn dẹp theo quy trình của môi trường QA.
+
+## Tài khoản cần chuẩn bị
+
+| Mã | Role | Trạng thái | Mục đích |
+|---|---|---|---|
+| U-ADMIN-01 | ADMIN | Active | CRUD khoa, tài khoản, lớp, phân quyền |
+| U-ADMIN-02 | ADMIN | Active | Kiểm tra hai phiên quản trị và thao tác cạnh tranh |
+| U-LECT-01 | LECTURER | Active | Giảng viên chính của lớp QA-CLASS-01 |
+| U-LECT-02 | LECTURER | Active | Giảng viên không được phân công lớp QA-CLASS-01 |
+| U-STU-01 | STUDENT | Active | Trưởng nhóm QA-GROUP-01 |
+| U-STU-02 | STUDENT | Active | Thành viên QA-GROUP-01 |
+| U-STU-03 | STUDENT | Active | Sinh viên chưa thuộc nhóm |
+| U-STU-04 | STUDENT | Active | Sinh viên thuộc nhóm khác |
+| U-LOCKED-01 | STUDENT hoặc LECTURER | Inactive | Kiểm tra tài khoản bị khóa |
+| U-FIRST-01 | STUDENT | Active + must-change-password | Kiểm tra đổi mật khẩu lần đầu |
+
+Tên đăng nhập, email, mã sinh viên và mã giảng viên phải duy nhất trong database test.
+
+## Dữ liệu tổ chức
+
+| Mã | Loại | Dữ liệu |
+|---|---|---|
+| QA-FAC-01 | Faculty | Khoa kiểm thử có mã duy nhất |
+| QA-FAC-02 | Faculty | Khoa thứ hai để kiểm tra lọc và phân quyền |
+| QA-CLASS-01 | Class | Lớp mở, phân công U-LECT-01 |
+| QA-CLASS-02 | Class | Lớp khóa/đóng để kiểm tra transition |
+| QA-GROUP-01 | Group | Trưởng U-STU-01, thành viên U-STU-02 |
+| QA-GROUP-02 | Group | Nhóm đã đủ giới hạn thành viên |
+
+## Dữ liệu chủ đề và yêu cầu
+
+Chuẩn bị theo các trạng thái thực tế mà backend trả về:
+
+- Topic còn chỗ và đang trong thời gian đăng ký.
+- Topic đã hết chỗ.
+- Topic ngoài thời gian đăng ký.
+- Topic có request `PENDING`.
+- Topic có request `APPROVED` và `REJECTED`.
+- Request trùng cho cùng student/topic.
+- Assignment có tiến độ `NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`.
+- Lịch sử tiến độ rỗng và có nhiều trang.
+
+## Dữ liệu biên
+
+- Chuỗi rỗng và chuỗi chỉ có khoảng trắng.
+- Giá trị đúng độ dài tối đa và vượt tối đa một ký tự.
+- ID bằng `0`, số âm, ID rất lớn và ID không tồn tại.
+- Danh sách rỗng, một phần tử, phần tử trùng.
+- Hai trình duyệt đồng thời thao tác vị trí/thành viên cuối cùng.
+- Username/email/mã đã tồn tại.
+- Request lặp lại trước khi request đầu hoàn tất.
+
+## Bằng chứng cần thu thập
+
+Mỗi test case nên lưu:
+
+1. Ảnh màn hình trước và sau thao tác quan trọng.
+2. URL và role đang đăng nhập.
+3. Request/response trong Network khi kiểm tra API.
+4. ID bản ghi trước/sau đối với CRUD hoặc liên kết nhóm.
+5. Thời điểm và timezone khi kiểm tra deadline/token.
+6. Console error nếu có.
+
+Không chụp hoặc lưu access token, refresh token, password thật hay dữ liệu cá nhân production.

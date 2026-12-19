@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\.tmp",
+    "\\.tmp\\CDTN_5M9_T3",
+    "\\.tmp\\CDTN_5M9_T3\\CDTN_BE",
+    "\\.tmp\\CDTN_5M9_T3\\CDTN_BE\\CDTN.DAL"
+  ],
+  "SelectedNode": "\\.tmp\\CDTN_5M9_T3\\CDTN_BE\\CDTN.DAL\\AppDbContext.cs",
+  "PreviewInSolutionExplorer": false
+}

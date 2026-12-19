@@ -20,10 +20,27 @@ public sealed record ClassDto(
     int MinGroupSize, int MaxGroupSize, bool AllowProposal, ApprovalPolicy ApprovalPolicy,
     int StudentCount, DateTime? ClosedAt, DateTime CreatedAt);
 
+//public sealed record ClassStudentDto(
+//    int StudentId, string Username, string FullName, string StudentCode,
+//    string? AdministrativeClass, string? Major, string? Cohort,
+//    bool IsActive, DateTime AddedAt, bool InGroup);
 public sealed record ClassStudentDto(
-    int StudentId, string Username, string FullName, string StudentCode,
-    string? AdministrativeClass, string? Major, string? Cohort,
-    bool IsActive, DateTime AddedAt, bool InGroup);
+    int StudentId,
+    string Username,
+    string FullName,
+    string StudentCode,
+    string? AdministrativeClass,
+    string? Major,
+    string? Cohort,
+    bool IsActive,
+    DateTime AddedAt,
+    bool InGroup,
+    int? GroupId,
+    string? GroupName,
+    StudentGroupStatus? GroupStatus,
+    int? LeaderStudentId,
+    string? LeaderName,
+    bool IsLeader);
 
 public sealed record AddStudentsResult(int Added, int Restored, int AlreadyInClass);
 

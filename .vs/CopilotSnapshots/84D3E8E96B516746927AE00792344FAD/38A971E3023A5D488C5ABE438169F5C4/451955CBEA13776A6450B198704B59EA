@@ -1,0 +1,78 @@
+﻿# Hướng dẫn thực hiện Manual Test CDTN
+
+Tài liệu dành cho người không chuyên. Chỉ thực hiện trên môi trường QA do nhóm phát triển cung cấp.
+
+## 1. Chuẩn bị
+
+1. Nhận URL Frontend, URL API, tài khoản QA và thông tin database QA từ người quản trị môi trường.
+2. Kiểm tra URL có đúng môi trường test; không dùng URL production.
+3. Mở Chrome/Edge phiên bản được nhóm hỗ trợ.
+4. Mở DevTools bằng `F12`, dùng tab `Console` và `Network` khi test API/error.
+5. Tạo bản sao `MANUAL_TEST_REPORT.md` cho đợt chạy; không sửa danh sách test gốc.
+6. Chuẩn bị dữ liệu theo `TEST_DATA.md`.
+
+## 2. Cách chạy một test case
+
+1. Mở `MANUAL_TEST_CASES.md` và chọn ID chưa chạy.
+2. Đọc kỹ tiền điều kiện và kiểm tra đúng role.
+3. Đăng nhập bằng tài khoản tương ứng; không ghi password vào ảnh.
+4. Thực hiện đúng từng bước, không bỏ qua bước xác nhận.
+5. Sau thao tác tạo/sửa/xóa, refresh hoặc mở màn hình liên quan để kiểm tra dữ liệu đã lưu.
+6. Với test phân quyền, kiểm tra cả giao diện lẫn request trong `Network`; UI ẩn nút không thay thế cho kiểm tra backend.
+7. Ghi kết quả thực tế, trạng thái và đường dẫn ảnh vào `MANUAL_TEST_REPORT.md`.
+8. Nếu không đúng expected, ghi FAIL và tạo một dòng defect; không tự sửa dữ liệu để làm PASS.
+9. Nếu không thực hiện được, ghi BLOCKED và nêu chính xác nguyên nhân.
+
+## 3. Đăng nhập và chuyển vai trò
+
+- Đăng xuất hoàn toàn trước khi chuyển role.
+- Không dùng nhiều tab với các role khác nhau nếu chưa xác nhận hệ thống hỗ trợ.
+- Sau khi đăng nhập, kiểm tra tên, role và URL dashboard.
+- Với test token, dùng môi trường QA; không sao chép token vào báo cáo.
+
+## 4. Kiểm tra CRUD và dữ liệu
+
+1. Ghi mã bản ghi test trước khi sửa.
+2. Tạo dữ liệu có tiền tố `QA_` để dễ nhận biết.
+3. Sau khi lưu, kiểm tra thông báo, bảng danh sách, màn hình chi tiết và refresh.
+4. Với duplicate, giữ lại dữ liệu gốc rồi gửi request trùng; không xóa dữ liệu gốc trước khi chụp evidence.
+5. Với xóa thành viên/tài khoản, kiểm tra trước các dữ liệu liên quan và ghi nhận hệ thống cho phép hoặc từ chối theo nghiệp vụ.
+6. Không chạy lệnh SQL sửa/xóa nếu chưa được người quản trị QA cho phép.
+
+## 5. Kiểm tra lỗi API
+
+1. Mở `Network`, bật Preserve log.
+2. Thực hiện hành động trên UI.
+3. Kiểm tra method, URL, status code và response code/message.
+4. Với 401: kiểm tra phiên bị xử lý và chuyển login.
+5. Với 403: kiểm tra thông báo không có quyền và dữ liệu không thay đổi.
+6. Với 409: kiểm tra giao diện reload dữ liệu mới, không hiển thị trạng thái cũ.
+7. Với 429/500: kiểm tra thông báo thân thiện, không lộ stack trace.
+8. Che token, cookie, password và dữ liệu cá nhân trước khi lưu ảnh.
+
+## 6. Kiểm tra responsive
+
+Dùng DevTools Device Toolbar với:
+
+- Desktop: 1440×900.
+- Tablet: 1024×768.
+- Mobile: 390×844.
+
+Ở mỗi viewport, mở trang cần kiểm tra, thao tác form/nút, cuộn bảng và ghi nhận lỗi tràn, nút bị che, chữ không đọc được hoặc menu không mở.
+
+## 7. Quy tắc đánh giá
+
+- **PASS:** mọi expected result đạt.
+- **FAIL:** một expected result không đạt; cần actual result và evidence.
+- **BLOCKED:** không thể chạy do server, database, tài khoản, dữ liệu hoặc defect chặn trước.
+- Không đánh dấu PASS chỉ vì API trả 200; phải xác minh dữ liệu và UI.
+- Không đánh dấu PASS cho Playwright/E2E hoặc bất kỳ test tự động nào trong tài liệu manual này.
+
+## 8. Kết thúc đợt chạy
+
+1. Hoàn thành bảng tổng hợp.
+2. Tính tỷ lệ PASS theo công thức trong report.
+3. Đính kèm defect log.
+4. Liệt kê test chưa chạy và lý do.
+5. Xác nhận dữ liệu QA được dọn dẹp theo quy trình.
+6. Gửi report cho người phụ trách trước khi kết luận release.

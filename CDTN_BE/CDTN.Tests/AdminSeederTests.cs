@@ -14,8 +14,19 @@ public class AdminSeederTests
 
     private AdminSeeder Seeder(string? username, string? password) =>
         new(_db, TestHelpers.Hasher,
-            TestHelpers.Opt(new SeedOptions { AdminUsername = username, AdminPassword = password }),
+            TestHelpers.Opt(new SeedOptions { AdminUsername = username, AdminPassword = password, AllowAdminCreation = true }),
             _clock, NullLogger<AdminSeeder>.Instance);
+
+    [Fact]
+    public async Task Does_not_create_admin_when_creation_is_not_explicitly_enabled()
+    {
+        var seeder = new AdminSeeder(_db, TestHelpers.Hasher,
+            TestHelpers.Opt(new SeedOptions { AdminUsername = "admin", AdminPassword = "Admin2026x" }),
+            _clock, NullLogger<AdminSeeder>.Instance);
+
+        Assert.Equal(AdminSeedResult.NotConfigured, await seeder.SeedAsync());
+        Assert.Empty(_db.Users);
+    }
 
     [Fact]
     public async Task Creates_admin_once_and_is_safe_to_run_again()

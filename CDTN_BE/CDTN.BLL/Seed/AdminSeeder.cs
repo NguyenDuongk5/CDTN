@@ -26,6 +26,12 @@ public sealed class AdminSeeder(
         var opt = options.Value;
         var username = opt.AdminUsername?.Trim();
 
+        if (!opt.AllowAdminCreation)
+        {
+            logger.LogInformation("Admin seeder is disabled because Seed:AllowAdminCreation is not enabled.");
+            return AdminSeedResult.NotConfigured;
+        }
+
         if (await db.Users.AnyAsync(u => u.Role == UserRole.Admin, ct))
         {
             logger.LogInformation("Đã có tài khoản Admin, bỏ qua bước tạo Admin đầu tiên");

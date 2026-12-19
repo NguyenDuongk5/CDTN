@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "dgSpecHash": "s5xfpLV+Q4E=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\thain\\Desktop\\CHUYÊN ĐỀ TN\\CDTN_FE\\.tmp\\tls-compat\\TlsCompat.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\thain\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
+    "C:\\Users\\thain\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.2\\microsoft.extensions.logging.abstractions.8.0.2.nupkg.sha512",
+    "C:\\Users\\thain\\.nuget\\packages\\mysqlconnector\\2.5.0\\mysqlconnector.2.5.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json."
+    }
+  ]
+}

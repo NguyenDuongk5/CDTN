@@ -1,0 +1,15 @@
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\bin\Release\net8.0\DirectSslStream.exe
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\bin\Release\net8.0\DirectSslStream.deps.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\bin\Release\net8.0\DirectSslStream.runtimeconfig.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\bin\Release\net8.0\DirectSslStream.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\bin\Release\net8.0\DirectSslStream.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\obj\Release\net8.0\DirectSslStream.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\obj\Release\net8.0\DirectSslStream.AssemblyInfoInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\obj\Release\net8.0\DirectSslStream.AssemblyInfo.cs
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\obj\Release\net8.0\DirectSslStream.csproj.CoreCompileInputs.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\obj\Release\net8.0\DirectSslStream.sourcelink.json
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\obj\Release\net8.0\DirectSslStream.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\obj\Release\net8.0\refint\DirectSslStream.dll
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\obj\Release\net8.0\DirectSslStream.pdb
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\obj\Release\net8.0\DirectSslStream.genruntimeconfig.cache
+C:\Users\thain\Desktop\CHUYÊN ĐỀ TN\CDTN_FE\.tmp\sslstream-direct\obj\Release\net8.0\ref\DirectSslStream.dll

@@ -106,60 +106,71 @@ async function confirmLogout() {
     </el-drawer>
 
     <div class="main">
-      <header class="header">
-        <div class="header__left">
-          <el-button
-            text
-            circle
-            :aria-label="isMobile ? 'Mở menu' : collapsed ? 'Mở rộng menu' : 'Thu gọn menu'"
-            @click="toggleSidebar"
-          >
-            <el-icon :size="20"><Expand v-if="isMobile || collapsed" /><Fold v-else /></el-icon>
-          </el-button>
-          <span class="header__title">{{ pageTitle }}</span>
-        </div>
+        <header class="header">
+            <div class="header__left">
+                <el-button text
+                           circle
+                           :aria-label="isMobile ? 'Mở menu' : collapsed ? 'Mở rộng menu' : 'Thu gọn menu'"
+                           @click="toggleSidebar">
+                    <el-icon :size="20"><Expand v-if="isMobile || collapsed" /><Fold v-else /></el-icon>
+                </el-button>
+                <span class="header__title">{{ pageTitle }}</span>
+            </div>
 
-        <div class="header__actions">
-          <el-tooltip :content="notifications.error ?? 'Thông báo'" placement="bottom">
-            <el-badge :value="notifications.unreadCount" :max="99" :hidden="notifications.unreadCount === 0" class="notification-badge">
-              <el-button text circle aria-label="Mở thông báo" :loading="notifications.loading" @click="router.push({ name: 'notifications' })">
-                <el-icon :size="20"><Bell /></el-icon>
-              </el-button>
-            </el-badge>
-          </el-tooltip>
-        <el-dropdown trigger="click" :disabled="loggingOut" @command="onCommand">
-          <button type="button" class="user-chip" aria-label="Tài khoản">
-            <el-avatar :size="34" class="user-chip__avatar">{{ initials }}</el-avatar>
-            <span v-if="!isMobile" class="user-chip__info">
-              <strong>{{ auth.user?.fullName }}</strong>
-              <small>{{ roleLabel(auth.role) }}</small>
-            </span>
-            <el-icon><ArrowDown /></el-icon>
-          </button>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item v-if="!auth.mustChangePassword" command="profile" :icon="User">
-                Hồ sơ cá nhân
-              </el-dropdown-item>
-              <el-dropdown-item command="change-password" :icon="Key">Đổi mật khẩu</el-dropdown-item>
-              <el-dropdown-item command="logout" :icon="SwitchButton" divided>Đăng xuất</el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
-        </div>
-      </header>
+            <div class="header__actions">
+                <el-tooltip :content="notifications.error ?? 'Thông báo'" placement="bottom">
+                    <el-badge :value="notifications.unreadCount" :max="99" :hidden="notifications.unreadCount === 0" class="notification-badge">
+                        <el-button text circle aria-label="Mở thông báo" :loading="notifications.loading" @click="router.push({ name: 'notifications' })">
+                            <el-icon :size="20"><Bell /></el-icon>
+                        </el-button>
+                    </el-badge>
+                </el-tooltip>
 
-      <main class="content" v-loading="loggingOut">
-        <el-alert
-          v-if="auth.mustChangePassword"
-          type="warning"
-          show-icon
-          :closable="false"
-          class="content__notice"
-          title="Bạn đang dùng mật khẩu tạm do quản trị viên cấp. Vui lòng đổi mật khẩu để sử dụng các chức năng của hệ thống."
-        />
-        <RouterView />
-      </main>
+                <el-dropdown trigger="click" :disabled="loggingOut" @command="onCommand">
+                    <button type="button" class="user-chip" aria-label="Tài khoản">
+                        <el-avatar :size="34" class="user-chip__avatar">
+                            {{ initials }}
+                        </el-avatar>
+
+                        <span v-if="!isMobile" class="user-chip__info">
+                            <strong>{{ auth.user?.fullName }}</strong>
+                            <small>{{ roleLabel(auth.role) }}</small>
+                        </span>
+
+                        <el-icon><ArrowDown /></el-icon>
+                    </button>
+
+                    <template #dropdown>
+                        <el-dropdown-menu>
+                            <el-dropdown-item command="profile" :icon="User">
+                                Hồ sơ cá nhân
+                            </el-dropdown-item>
+
+                            <el-dropdown-item command="change-password" :icon="Key">
+                                Đổi mật khẩu
+                            </el-dropdown-item>
+
+                            <el-dropdown-item command="logout"
+                                              :icon="SwitchButton"
+                                              divided>
+                                Đăng xuất
+                            </el-dropdown-item>
+                        </el-dropdown-menu>
+                    </template>
+                </el-dropdown>
+            </div>
+        </header>
+
+
+        <main class="content" v-loading="loggingOut">
+            <el-alert v-if="auth.mustChangePassword"
+                      type="warning"
+                      show-icon
+                      :closable="false"
+                      class="content__notice"
+                      title="Bạn đang dùng mật khẩu tạm do quản trị viên cấp. Vui lòng đổi mật khẩu để sử dụng các chức năng của hệ thống." />
+            <RouterView />
+        </main>
     </div>
   </div>
 </template>

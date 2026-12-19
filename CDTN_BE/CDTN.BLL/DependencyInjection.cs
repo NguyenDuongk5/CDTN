@@ -31,6 +31,10 @@ public static class DependencyInjection
         services.AddScoped<Notifications.INotificationService, Notifications.NotificationService>();
         services.AddScoped<Dashboard.IDashboardService, Dashboard.DashboardService>();
         services.AddScoped<Reservations.IReservationExpirationProcessor, Reservations.ReservationExpirationProcessor>();
+        services.AddSingleton<AI.IAiQuotaGate, AI.InMemoryAiQuotaGate>();
+        services.AddSingleton<AI.IAiBudgetGate, AI.InMemoryAiBudgetGate>();
+        services.AddScoped<AI.ITopicSuggestionService, AI.TopicSuggestionService>();
+        services.AddScoped<AI.IAiSuggestionProvider, AI.DisabledAiSuggestionProvider>();
         services.AddScoped<AdminSeeder>();
 
         return services;
