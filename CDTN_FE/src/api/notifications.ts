@@ -16,4 +16,7 @@ export const notificationApi = {
 
   markRead: async (notificationId: number): Promise<NotificationDto> =>
     unwrap((await apiClient.post<ApiResponse<NotificationDto>>(`/notifications/${notificationId}/read`)).data),
+
+  markAllRead: async (): Promise<number> =>
+    unwrap((await apiClient.post<ApiResponse<{ count: number }>>('/notifications/read-all')).data).count,
 }

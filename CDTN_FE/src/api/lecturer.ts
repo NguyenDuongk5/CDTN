@@ -4,6 +4,7 @@ import type {
   LecturerGroupDto, LecturerGroupRole, LecturerLookupDto, PagedResult, ProgressUpdateDto, RequestDto, RequestListQuery,
   ExtendReservationResult, StudentGroupDetailDto, StudentGroupDto, StudentGroupListQuery, TopicDto, TopicListQuery, TopicPayload, TopicStatus,
   UpdateGroupPayload,
+  ReportDto, ReportReviewDto, ReportReviewPayload,
 } from './types'
 
 async function get<T>(url: string, params?: object): Promise<T> {
@@ -65,4 +66,13 @@ export const lecturerApi = {
     send<StudentGroupDto>('post', `/lecturer/student-groups/${id}/unassign`, { reason }),
   extendReservation: (id: number, body: { newExpiresAt: string; reason: string }) =>
     send<ExtendReservationResult>('post', `/lecturer/student-groups/${id}/reservation/extend`, body),
+  getReport: (classId: number, groupId: number) => get<ReportDto>(`/lecturer/classes/${classId}/student-groups/${groupId}/reports`),
+  listReportReviews: (classId: number, groupId: number) =>
+    get<ReportReviewDto[]>(`/lecturer/classes/${classId}/student-groups/${groupId}/reports/reviews`),
+  reviewReport: (classId: number, groupId: number, versionId: number, payload: ReportReviewPayload) =>
+    send<ReportReviewDto>('post', `/lecturer/classes/${classId}/lecturer-groups/${groupId}/reports/versions/${versionId}/reviews`, payload),
+  reportDownloadUrl: (classId: number, groupId: number, versionId: number) =>
+    `/lecturer/classes/${classId}/student-groups/${groupId}/reports/versions/${versionId}/download`,
+  reportPreviewUrl: (classId: number, groupId: number, versionId: number) =>
+    `/lecturer/classes/${classId}/student-groups/${groupId}/reports/versions/${versionId}/preview`,
 }

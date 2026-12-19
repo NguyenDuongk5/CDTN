@@ -33,6 +33,17 @@ function filterValue(): boolean | undefined {
   return query.filter === 'ALL' ? undefined : query.filter === 'READ'
 }
 
+async function markAllRead(): Promise<void> {
+  if (busyId.value !== null || notifications.unreadCount === 0) return
+  busyId.value = -1
+  try {
+    await notificationApi.markAllRead()
+    await refresh()
+    ElMessage.success('Đã đánh dấu tất cả thông báo là đã đọc.')
+  } catch (cause) { ElMessage.error(toApiError(cause).message) }
+  finally { busyId.value = null }
+}
+
 async function load(): Promise<void> {
   const request = ++sequence
   const userId = auth.user?.id
@@ -101,7 +112,7 @@ void refresh()
           { label: 'Chưa đọc', value: 'UNREAD' },
           { label: 'Đã đọc', value: 'READ' },
         ]" />
-        <el-button :loading="loading" @click="refresh">Tải lại</el-button>
+        <div class="toolbar__actions"><el-button :disabled="notifications.unreadCount === 0" :loading="busyId === -1" @click="markAllRead">Đánh dấu tất cả đã đọc</el-button><el-button :loading="loading" @click="refresh">Tải lại</el-button></div>
       </div>
 
       <el-alert v-if="loadError" type="error" show-icon :closable="false" :title="loadError" class="load-error">
@@ -144,7 +155,7 @@ void refresh()
 </template>
 
 <style scoped>
-.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }.toolbar__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .load-error { margin-bottom: 16px; }
 .notification-list { min-height: 160px; }
 .notification-item { position: relative; display: flex; gap: 14px; padding: 18px 16px; border-bottom: 1px solid var(--app-border); background: var(--app-surface); }
@@ -160,5 +171,5 @@ void refresh()
 .notification-type { color: var(--app-primary-hover); font-weight: 600; }
 .notification-item__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
 .pager { justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
-@media (max-width: 600px) { .toolbar { align-items: stretch; flex-direction: column; } .notification-item { padding-inline: 8px; } }
+@media (max-width: 600px) { .toolbar { align-items: stretch; flex-direction: column; }.toolbar__actions { justify-content: space-between; } .notification-item { padding-inline: 8px; } }
 </style>

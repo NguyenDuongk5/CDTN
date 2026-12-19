@@ -667,6 +667,39 @@ export interface StudentInvitationDto {
 export interface InvitationCandidateQuery { page?: number; pageSize?: number; keyword?: string }
 export interface StudentInvitationListQuery { page?: number; pageSize?: number; status?: InvitationStatus }
 
+export type ReportReviewResult = 'PASS' | 'NOT_PASS'
+export interface ReportReviewDto {
+  id: number
+  reportVersionId: number
+  reviewerId: number
+  reviewerName: string
+  result: ReportReviewResult
+  comment: string
+  reviewedAt: string
+}
+export interface ReportVersionDto {
+  id: number
+  version: number
+  uploaderId: number
+  uploadedAt: string
+  originalFileName: string
+  fileSize: number
+  contentType: string
+  sha256: string
+  reviews: ReportReviewDto[]
+}
+export interface ReportDto {
+  id: number
+  classId: number
+  studentGroupId: number
+  latestVersion: ReportVersionDto | null
+  versions: ReportVersionDto[]
+}
+export interface ReportReviewPayload {
+  result: ReportReviewResult
+  comment: string
+}
+
 export interface GroupMemberDto {
   lecturerId: number
   fullName: string

@@ -1,0 +1,52 @@
+﻿<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { lecturerApi } from '@/api/lecturer'
+import { toApiError } from '@/api/errors'
+import type { ReportDto, ReportReviewResult, ReportVersionDto } from '@/api/types'
+
+const props = defineProps<{ classId: number; groupId: number }>()
+const report = ref<ReportDto | null>(null)
+const selected = ref<ReportVersionDto | null>(null)
+const result = ref<ReportReviewResult>('PASS')
+const comment = ref('')
+const saving = ref(false)
+const previewUrl = ref<string | null>(null)
+
+async function load() {
+  try { report.value = await lecturerApi.getReport(props.classId, props.groupId); selected.value = report.value.latestVersion }
+  catch (error) { ElMessage.error(toApiError(error).message) }
+}
+async function preview(version: ReportVersionDto) {
+  if (version.contentType !== 'application/pdf') { ElMessage.warning('Xem tr?c ti?p hi?n ch? h? tr? PDF.'); return }
+  const response = await (await import('@/api/http')).apiClient.get(lecturerApi.reportPreviewUrl(props.classId, props.groupId, version.id), { responseType: 'blob' })
+  if (previewUrl.value) URL.revokeObjectURL(previewUrl.value)
+  previewUrl.value = URL.createObjectURL(response.data as Blob)
+}
+async function submitReview() {
+  if (!selected.value || !comment.value.trim()) { ElMessage.warning('Nh?n xét là b?t bu?c.'); return }
+  await ElMessageBox.confirm('Xác nh?n l?u ?ánh giá cho ?úng phiên b?n ?ang ch?n?', 'Xác nh?n ?ánh giá', { type: 'warning' })
+  saving.value = true
+  try { await lecturerApi.reviewReport(props.classId, props.groupId, selected.value.id, { result: result.value, comment: comment.value }); ElMessage.success('?ã l?u ?ánh giá.'); comment.value = ''; await load() }
+  catch (error) { ElMessage.error(toApiError(error).message) }
+  finally { saving.value = false }
+}
+onMounted(load)
+</script>
+
+<template>
+  <section class="app-card report-panel">
+    <div class="title-row"><div><h2>Báo cáo nhóm</h2><p>Ch?n phiên b?n ?? xem và ?ánh giá.</p></div></div>
+    <el-empty v-if="!report?.versions.length" description="Nhóm ch?a n?p báo cáo" />
+    <template v-else>
+      <el-select v-model="selected" value-key="id" placeholder="Ch?n phiên b?n" class="version-select"><el-option v-for="version in report.versions" :key="version.id" :label="`V${version.version} · ${version.originalFileName}`" :value="version" /></el-select>
+      <el-button v-if="selected" @click="preview(selected)" :disabled="selected.contentType !== 'application/pdf'">Xem PDF</el-button>
+      <el-descriptions v-if="selected" :column="2" border class="details"><el-descriptions-item label="Phiên b?n">V{{ selected.version }}</el-descriptions-item><el-descriptions-item label="T?p">{{ selected.originalFileName }}</el-descriptions-item></el-descriptions>
+      <el-table v-if="selected" :data="selected.reviews" class="details"><el-table-column prop="result" label="K?t qu?"/><el-table-column prop="comment" label="Nh?n xét"/><el-table-column prop="reviewerName" label="Ng??i ?ánh giá"/></el-table>
+      <div v-if="selected" class="review-form"><el-radio-group v-model="result"><el-radio value="PASS">??t</el-radio><el-radio value="NOT_PASS">Ch?a ??t</el-radio></el-radio-group><el-input v-model="comment" type="textarea" :rows="4" maxlength="4000" show-word-limit placeholder="Nh?p nh?n xét b?t bu?c"/><el-button type="primary" :loading="saving" @click="submitReview">L?u ?ánh giá</el-button></div>
+      <iframe v-if="previewUrl" class="report-preview" :src="previewUrl" title="Xem tr??c báo cáo" />
+    </template>
+  </section>
+</template>
+
+<style scoped>.report-panel{margin-top:16px}.title-row{display:flex;justify-content:space-between}.version-select{min-width:320px;margin:12px 12px 12px 0}.details,.review-form{margin-top:16px}.review-form{display:grid;gap:12px;max-width:720px}.report-preview{border:0;width:100%;height:720px;margin-top:16px}</style>

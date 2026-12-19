@@ -32,7 +32,8 @@
 | STUDENT | 8 | 4 | 4 | 0 |  |  |  |  |
 | Topic period | 2 | 0 | 2 | 0 |  |  |  |  |
 | Common/UI/Error | 6 | 1 | 3 | 2 |  |  |  |  |
-| **Tổng** | **40** | **18** | **20** | **2** |  |  |  |  |
+| Report | 18 | 12 | 6 | 0 |  |  |  |  |
+| **Tổng** | **58** | **30** | **26** | **2** |  |  |  |  |
 
 **Tỷ lệ PASS:** `PASS / (Tổng - BLOCKED) × 100%` = __________
 
@@ -53,6 +54,7 @@
 | LECTURER-MAN-001 đến LECTURER-MAN-005 |  |  |  |  |  |  |
 | STUDENT-MAN-001 đến STUDENT-MAN-008 |  |  |  |  |  |  |
 | COMMON-MAN-001 đến COMMON-MAN-005 |  |  |  |  |  |  |
+| REPORT-MAN-001 đến REPORT-MAN-018 |  |  |  |  |  |  |
 
 ## 5. Defect log
 

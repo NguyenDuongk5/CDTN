@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { studentApi } from '@/api/student'
 import { toApiError } from '@/api/errors'
@@ -10,9 +11,12 @@ import { INVITATION_STATUS_LABELS, INVITATION_STATUS_TAG, invitationErrorMessage
 import { startGroupErrorMessage } from '@/utils/studentGroupStart'
 import { groupMembershipErrorMessage } from '@/utils/studentGroupMembership'
 import { formatReservationDeadline } from '@/utils/reservationDeadline'
+import StudentReportPanel from '@/components/StudentReportPanel.vue'
 
 const props = defineProps<{ classId: string }>()
+const route = useRoute() ?? { query: {} }
 const classKey = computed(() => Number(props.classId))
+const managementTab = ref(route.query.tab === 'progress' ? 'progress' : 'report')
 const group = ref<StudentCurrentGroupDto | null>(null)
 const loading = ref(false), error = ref<string | null>(null), unavailable = ref(false)
 const candidates = ref<InvitationCandidateDto[]>([]), candidateTotal = ref(0), candidateLoading = ref(false)
@@ -242,8 +246,15 @@ function statusTag(value: unknown) { return INVITATION_STATUS_TAG[(value as Stud
       <el-table :data="group.members" row-key="studentId"><el-table-column prop="studentCode" label="Mã sinh viên" width="150"/><el-table-column prop="fullName" label="Họ tên"/><el-table-column label="Vai trò" width="120"><template #default="{ row }"><el-tag :type="row.isLeader ? 'success' : 'info'">{{ row.isLeader ? 'Leader' : 'Thành viên' }}</el-tag></template></el-table-column><el-table-column label="Ngày tham gia" width="180"><template #default="{ row }">{{ formatDateTime(row.joinedAt) }}</template></el-table-column></el-table>
     </template>
   </section>
-  <section v-if="group?.assignmentId" class="app-card section">
-    <div class="title-row"><div><h2>Lịch sử tiến độ</h2><p>Các cập nhật mới nhất của nhóm.</p></div></div>
+  <section v-if="group" class="app-card section management-card">
+    <h2>Quản lý chuyên đề</h2>
+    <el-tabs v-model="managementTab" class="management-tabs">
+      <el-tab-pane label="Báo cáo chuyên đề" name="report">
+        <StudentReportPanel :class-id="classKey" :group-id="group.id" :is-leader="group.isLeader" />
+      </el-tab-pane>
+      <el-tab-pane label="Tiến độ thực hiện" name="progress">
+        <div v-if="group.assignmentId">
+          <div class="title-row"><div><h3>Lịch sử tiến độ</h3><p>Các cập nhật mới nhất của nhóm.</p></div></div>
     <el-alert v-if="progressError" type="error" show-icon :closable="false" :title="progressError" class="mb">
       <el-button size="small" @click="loadProgress">Thử lại</el-button>
     </el-alert>
@@ -260,6 +271,10 @@ function statusTag(value: unknown) { return INVITATION_STATUS_TAG[(value as Stud
     <el-pagination v-if="progressTotal > progressQuery.pageSize" v-model:current-page="progressQuery.page"
       :page-size="progressQuery.pageSize" :total="progressTotal" layout="total, prev, pager, next"
       @current-change="loadProgress" />
+        </div>
+        <EmptyState v-else title="Chưa có chủ đề được phân công" description="Tiến độ sẽ hiển thị sau khi nhóm được phân công chủ đề." />
+      </el-tab-pane>
+    </el-tabs>
   </section>
   <template v-if="group?.isLeader">
     <section v-if="group.canInvite" class="app-card section"><h2>Mời thành viên</h2><div class="toolbar"><el-input v-model="candidateQuery.keyword" clearable placeholder="Tìm theo mã hoặc tên" @keyup.enter="search" @clear="search"/><el-button @click="search">Tìm</el-button></div>
@@ -284,4 +299,4 @@ function statusTag(value: unknown) { return INVITATION_STATUS_TAG[(value as Stud
     </template>
   </el-dialog>
 </div></template>
-<style scoped>.mb,.section{margin-top:16px}.title-row,.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between}.toolbar{max-width:520px;margin:12px 0}.group-info{margin:16px 0}.membership-actions,.start-actions{display:flex;gap:10px;justify-content:flex-end;margin:0 0 16px}.leader-select{width:100%;margin-top:10px}.el-pagination{margin-top:14px;justify-content:flex-end}.progress-timeline{padding:8px 0 0 4px}.progress-content{margin:8px 0 0;white-space:pre-wrap}</style>
+<style scoped>.mb,.section{margin-top:16px}.management-card{padding:20px}.management-tabs{margin-top:12px}.title-row,.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between}.toolbar{max-width:520px;margin:12px 0}.group-info{margin:16px 0}.membership-actions,.start-actions{display:flex;gap:10px;justify-content:flex-end;margin:0 0 16px}.leader-select{width:100%;margin-top:10px}.el-pagination{margin-top:14px;justify-content:flex-end}.progress-timeline{padding:8px 0 0 4px}.progress-content{margin:8px 0 0;white-space:pre-wrap}@media (max-width:767px){.management-card{padding:12px}.management-tabs :deep(.el-tabs__item){padding:0 12px}}</style>

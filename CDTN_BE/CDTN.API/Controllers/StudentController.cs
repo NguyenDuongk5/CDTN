@@ -1,6 +1,7 @@
 using CDTN.BLL.AI;
 using CDTN.BLL.Common;
 using CDTN.BLL.Students;
+using CDTN.BLL.Reports;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +15,8 @@ namespace CDTN.API.Controllers;
 public sealed class StudentController(
     IStudentClassService classes,
     IStudentInvitationService invitations,
-    ITopicSuggestionService aiSuggestions) : ControllerBase
+    ITopicSuggestionService aiSuggestions,
+    IReportService reports) : ControllerBase
 {
     [HttpGet("classes")]
     public async Task<ActionResult<ApiResponse<PagedResult<StudentClassDto>>>> ListClasses(
@@ -143,4 +145,42 @@ public sealed class StudentController(
         StatusCode(StatusCodes.Status201Created, ApiResponse<StudentTopicRequestDto>.Ok(
             await classes.SubmitProposalAsync(classId, groupId, request, ct),
             "Đã gửi đề xuất chủ đề."));
+
+    [HttpPost("classes/{classId:int}/lecturer-groups/{groupId:int}/reports")]
+    [RequestSizeLimit(50 * 1024 * 1024)]
+    public async Task<ActionResult<ApiResponse<ReportDto>>> UploadReport(
+        int classId, int groupId, IFormFile file, CancellationToken ct)
+    {
+        if (file is null) throw AppException.BadRequest(ErrorCodes.ValidationFailed, "Vui lòng chọn tệp báo cáo.");
+        var result = await reports.UploadAsync(classId, groupId, file.OpenReadStream(), file.FileName,
+            file.ContentType, file.Length, ct);
+        return StatusCode(StatusCodes.Status201Created, ApiResponse<ReportDto>.Ok(result, "Đã nộp báo cáo."));
+    }
+
+    [HttpGet("classes/{classId:int}/lecturer-groups/{groupId:int}/reports")]
+    public async Task<ActionResult<ApiResponse<ReportDto>>> GetReport(int classId, int groupId, CancellationToken ct) =>
+        Ok(ApiResponse<ReportDto>.Ok(await reports.GetAsync(classId, groupId, ct)));
+
+    [HttpGet("classes/{classId:int}/lecturer-groups/{groupId:int}/reports/versions")]
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<ReportVersionDto>>>> ListReportVersions(int classId, int groupId, CancellationToken ct) =>
+        Ok(ApiResponse<IReadOnlyList<ReportVersionDto>>.Ok(await reports.ListVersionsAsync(classId, groupId, ct)));
+
+    [HttpGet("classes/{classId:int}/lecturer-groups/{groupId:int}/reports/versions/{versionId:int}/download")]
+    public async Task<IActionResult> DownloadReport(int classId, int groupId, int versionId, CancellationToken ct)
+    {
+        var file = await reports.OpenFileAsync(classId, groupId, versionId, false, ct);
+        return File(file.Content, file.ContentType, file.DownloadName, enableRangeProcessing: true);
+    }
+
+    [HttpGet("classes/{classId:int}/lecturer-groups/{groupId:int}/reports/versions/{versionId:int}/preview")]
+    public async Task<IActionResult> PreviewReport(int classId, int groupId, int versionId, CancellationToken ct)
+    {
+        var file = await reports.OpenFileAsync(classId, groupId, versionId, true, ct);
+        Response.Headers.ContentDisposition = $"inline; filename*=UTF-8''{Uri.EscapeDataString(file.DownloadName)}";
+        return File(file.Content, file.ContentType);
+    }
+
+    [HttpGet("classes/{classId:int}/lecturer-groups/{groupId:int}/reports/reviews")]
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<ReportReviewDto>>>> ListReportReviews(int classId, int groupId, CancellationToken ct) =>
+        Ok(ApiResponse<IReadOnlyList<ReportReviewDto>>.Ok(await reports.ListReviewsAsync(classId, groupId, ct)));
 }

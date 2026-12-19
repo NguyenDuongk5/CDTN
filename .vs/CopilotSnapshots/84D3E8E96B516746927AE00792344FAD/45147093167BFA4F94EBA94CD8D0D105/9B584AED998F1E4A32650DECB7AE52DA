@@ -1,0 +1,106 @@
+﻿using System.Text;
+using CDTN.BLL.Common;
+using CDTN.BLL.Reports;
+using CDTN.DAL;
+using CDTN.DAL.Entities;
+using CDTN.DAL.Enums;
+using Microsoft.Extensions.Options;
+
+namespace CDTN.Tests;
+
+public sealed class ReportServiceTests
+{
+    [Fact(DisplayName = "REPORT-001 trưởng nhóm upload PDF tạo phiên bản V1")]
+    public async Task Leader_upload_creates_first_version()
+    {
+        await using var db = TestHelpers.NewDb();
+        db.StudentGroups.Add(new StudentGroup { Id = 10, ClassId = 3, Name = "G1", LeaderStudentId = 7 });
+        await db.SaveChangesAsync();
+        var storage = new MemoryReportStorage();
+        var service = Create(db, storage, 7, UserRole.Student);
+
+        var result = await service.UploadAsync(3, 10, new MemoryStream(Encoding.ASCII.GetBytes("%PDF-1.7\nbody")),
+            "bao-cao.pdf", "application/pdf", 13);
+
+        Assert.Equal(1, result.LatestVersion!.Version);
+        Assert.Equal("bao-cao.pdf", result.LatestVersion.OriginalFileName);
+        Assert.Single(result.Versions);
+        Assert.Equal("test.pdf", storage.LastStoredFileName);
+    }
+
+    [Fact(DisplayName = "REPORT-002 file extension và magic bytes không khớp bị từ chối")]
+    public async Task Invalid_signature_is_rejected()
+    {
+        await using var db = TestHelpers.NewDb();
+        db.StudentGroups.Add(new StudentGroup { Id = 10, ClassId = 3, Name = "G1", LeaderStudentId = 7 });
+        await db.SaveChangesAsync();
+        var service = Create(db, new MemoryReportStorage(), 7, UserRole.Student);
+
+        var error = await Assert.ThrowsAsync<AppException>(() => service.UploadAsync(3, 10,
+            new MemoryStream(Encoding.ASCII.GetBytes("not-a-pdf")), "bao-cao.pdf", "application/pdf", 10));
+
+        Assert.Equal(400, error.StatusCode);
+        Assert.Equal(ErrorCodes.ValidationFailed, error.Code);
+    }
+
+    [Fact(DisplayName = "REPORT-003 thành viên không phải trưởng nhóm không được upload")]
+    public async Task Non_leader_is_rejected()
+    {
+        await using var db = TestHelpers.NewDb();
+        db.StudentGroups.Add(new StudentGroup { Id = 10, ClassId = 3, Name = "G1", LeaderStudentId = 7 });
+        await db.SaveChangesAsync();
+        var service = Create(db, new MemoryReportStorage(), 8, UserRole.Student);
+
+        var error = await Assert.ThrowsAsync<AppException>(() => service.UploadAsync(3, 10,
+            new MemoryStream(Encoding.ASCII.GetBytes("%PDF-1.7")), "bao-cao.pdf", "application/pdf", 8));
+
+        Assert.Equal(403, error.StatusCode);
+    }
+
+    [Fact(DisplayName = "REPORT-004 phiên bản đã PASS khóa upload tiếp theo")]
+    public async Task Passed_latest_version_is_locked()
+    {
+        await using var db = TestHelpers.NewDb();
+        db.StudentGroups.Add(new StudentGroup { Id = 10, ClassId = 3, Name = "G1", LeaderStudentId = 7 });
+        var report = new Report { Id = 1, ClassId = 3, StudentGroupId = 10 };
+        var version = new ReportVersion { Id = 1, ReportId = 1, Report = report, Version = 1, UploaderId = 7,
+            OriginalFileName = "old.pdf", StoredFileName = "old.pdf", StoragePath = "old.pdf", FileSize = 8,
+            ContentType = "application/pdf", Sha256 = "hash" };
+        report.Versions.Add(version);
+        db.Reports.Add(report);
+        db.ReportReviews.Add(new ReportReview { ReportVersionId = 1, ReportVersion = version, ReviewerId = 2,
+            Result = ReportReviewResult.Pass, Comment = "Đạt" });
+        await db.SaveChangesAsync();
+        var service = Create(db, new MemoryReportStorage(), 7, UserRole.Student);
+
+        var error = await Assert.ThrowsAsync<AppException>(() => service.UploadAsync(3, 10,
+            new MemoryStream(Encoding.ASCII.GetBytes("%PDF-1.7")), "new.pdf", "application/pdf", 8));
+
+        Assert.Equal(ErrorCodes.InvalidState, error.Code);
+    }
+
+    private static ReportService Create(AppDbContext db, IReportFileStorage storage, int userId, UserRole role) =>
+        new(db, new FakeCurrentUser(userId, role), storage,
+            Options.Create(new ReportOptions { MaxFileSizeBytes = 1024 * 1024, StorageRoot = Path.Combine(Path.GetTempPath(), "cdtn-report-tests") }),
+            new FakeClock(new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)));
+
+    private sealed class FakeCurrentUser(int userId, UserRole role) : ICurrentUser
+    {
+        public bool IsAuthenticated => true;
+        public int UserId => userId;
+        public UserRole Role => role;
+    }
+
+    private sealed class MemoryReportStorage : IReportFileStorage
+    {
+        public string LastStoredFileName { get; private set; } = "";
+        public Task<StoredReportFile> SaveAsync(Stream content, string extension, CancellationToken ct = default)
+        {
+            LastStoredFileName = "test" + extension;
+            return Task.FromResult(new StoredReportFile(LastStoredFileName, LastStoredFileName, content.Length, "hash"));
+        }
+        public Task<Stream> OpenReadAsync(string relativePath, CancellationToken ct = default) =>
+            Task.FromResult<Stream>(new MemoryStream());
+        public Task DeleteAsync(string relativePath, CancellationToken ct = default) => Task.CompletedTask;
+    }
+}

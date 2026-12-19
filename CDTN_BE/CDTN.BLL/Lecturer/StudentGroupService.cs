@@ -188,29 +188,9 @@ public sealed class StudentGroupService(AppDbContext db, ICurrentUser user, ILec
             });
         }
 
-        var members = await db.StudentGroupMembers.AsNoTracking().Where(m => m.GroupId == groupId && m.LeftAt == null
-                && m.ClassStudent.RemovedAt == null && m.ClassStudent.Student.User.IsActive
-                && m.ClassStudent.Student.User.Role == UserRole.Student)
-            .Select(m => m.StudentId).ToListAsync(ct);
-        var notificationType = changesStatus ? effectiveStatus switch
-        {
-            ProgressStatus.Suspended => "ASSIGNMENT_SUSPENDED",
-            ProgressStatus.InProgress => "ASSIGNMENT_RESUMED",
-            ProgressStatus.Completed => "ASSIGNMENT_COMPLETED",
-            _ => "PROGRESS_UPDATED"
-        } : "PROGRESS_UPDATED";
-        var notificationTitle = changesStatus ? effectiveStatus switch
-        {
-            ProgressStatus.Suspended => "Assignment đã tạm dừng",
-            ProgressStatus.InProgress => "Assignment đã tiếp tục",
-            ProgressStatus.Completed => "Assignment đã hoàn thành",
-            _ => "Cập nhật tiến độ"
-        } : "Cập nhật tiến độ";
-        foreach (var studentId in members)
-            Notify(studentId, notificationType, notificationTitle,
-                $"Giảng viên vừa cập nhật tiến độ chủ đề của nhóm bạn: {content}");
         await db.SaveChangesAsync(ct);
         if (tx is not null) await tx.CommitAsync(ct);
+        await NotifyProgressToStudentsAsync(groupId, assignment.Id, content, effectiveStatus, changesStatus, now, ct);
 
         return new ProgressUpdateDto(update.Id, update.Status, update.Content,
             db.Users.AsNoTracking().Where(u => u.Id == user.UserId).Select(u => u.FullName).FirstOrDefault() ?? "", now);
@@ -432,6 +412,35 @@ public sealed class StudentGroupService(AppDbContext db, ICurrentUser user, ILec
 
     private void Notify(int userId, string type, string title, string content) =>
         db.Notifications.Add(new Notification { UserId = userId, Type = type, Title = title, Content = content, CreatedAt = Now });
+
+    private async Task NotifyProgressToStudentsAsync(int groupId, int assignmentId, string content, ProgressStatus status, bool changesStatus, DateTime createdAt, CancellationToken ct)
+    {
+        try
+        {
+            var ids = await db.StudentGroupMembers.AsNoTracking().Where(m => m.GroupId == groupId && m.LeftAt == null
+                && m.ClassStudent.RemovedAt == null && m.ClassStudent.Student.User.IsActive
+                && m.ClassStudent.Student.User.Role == UserRole.Student).Select(m => m.StudentId).ToListAsync(ct);
+            var type = changesStatus ? status switch
+            {
+                ProgressStatus.Suspended => "ASSIGNMENT_SUSPENDED",
+                ProgressStatus.InProgress => "ASSIGNMENT_RESUMED",
+                ProgressStatus.Completed => "ASSIGNMENT_COMPLETED",
+                _ => "PROGRESS_UPDATED"
+            } : "PROGRESS_UPDATED";
+            var title = changesStatus ? status switch
+            {
+                ProgressStatus.Suspended => "Assignment đã tạm dừng",
+                ProgressStatus.InProgress => "Assignment đã tiếp tục",
+                ProgressStatus.Completed => "Assignment đã hoàn thành",
+                _ => "Cập nhật tiến độ"
+            } : "Cập nhật tiến độ";
+            var link = $"/student/classes/{(await db.StudentGroups.Where(g => g.Id == groupId).Select(g => g.ClassId).SingleAsync(ct))}/my-group?tab=progress&assignmentId={assignmentId}";
+            var existing = await db.Notifications.Where(n => ids.Contains(n.UserId) && n.Type == type && n.Link == link).Select(n => n.UserId).ToListAsync(ct);
+            foreach (var id in ids.Except(existing)) db.Notifications.Add(new Notification { UserId = id, Type = type, Title = title, Content = $"Giảng viên vừa cập nhật tiến độ chủ đề của nhóm bạn: {content}", Link = link, CreatedAt = createdAt });
+            if (ids.Except(existing).Any()) await db.SaveChangesAsync(ct);
+        }
+        catch (Exception) { foreach (var entry in db.ChangeTracker.Entries<Notification>().Where(e => e.State == EntityState.Added)) entry.State = EntityState.Detached; }
+    }
 
     private async Task<List<StudentGroupDto>> ProjectSummaryAsync(List<int> ids, ClassAccess acc, CancellationToken ct)
     {

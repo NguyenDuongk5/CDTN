@@ -9,6 +9,7 @@ public interface INotificationService
     Task<PagedResult<NotificationDto>> ListAsync(NotificationListQuery query, CancellationToken ct = default);
     Task<NotificationUnreadCountDto> GetUnreadCountAsync(CancellationToken ct = default);
     Task<NotificationDto> MarkReadAsync(int notificationId, CancellationToken ct = default);
+    Task<int> MarkAllReadAsync(CancellationToken ct = default);
 }
 
 public sealed class NotificationService(AppDbContext db, ICurrentUser currentUser, TimeProvider clock)
@@ -72,5 +73,19 @@ public sealed class NotificationService(AppDbContext db, ICurrentUser currentUse
             notification.IsRead,
             notification.ReadAt,
             notification.CreatedAt);
+    }
+
+    public async Task<int> MarkAllReadAsync(CancellationToken ct = default)
+    {
+        var items = await db.Notifications.Where(notification => notification.UserId == currentUser.UserId && !notification.IsRead).ToListAsync(ct);
+        if (items.Count == 0) return 0;
+        var now = clock.GetUtcNow().UtcDateTime;
+        foreach (var item in items)
+        {
+            item.IsRead = true;
+            item.ReadAt = now;
+        }
+        await db.SaveChangesAsync(ct);
+        return items.Count;
     }
 }

@@ -70,6 +70,23 @@ public sealed class NotificationServiceTests
         Assert.False((await db.Notifications.FindAsync(1))!.IsRead);
     }
 
+    [Fact]
+    public async Task Mark_all_read_only_updates_current_users_unread_notifications()
+    {
+        await using var db = CreateDb();
+        db.Notifications.AddRange(
+            Notice(1, 7, "A", false, DateTime.UtcNow),
+            Notice(2, 7, "B", true, DateTime.UtcNow),
+            Notice(3, 8, "C", false, DateTime.UtcNow));
+        await db.SaveChangesAsync();
+
+        var count = await CreateService(db, 7).MarkAllReadAsync();
+
+        Assert.Equal(1, count);
+        Assert.All(await db.Notifications.Where(n => n.UserId == 7).ToListAsync(), item => Assert.True(item.IsRead));
+        Assert.False((await db.Notifications.FindAsync(3))!.IsRead);
+    }
+
     private static NotificationService CreateService(AppDbContext db, int userId) =>
         new(db, new TestCurrentUser(userId), TimeProvider.System);
 

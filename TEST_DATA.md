@@ -71,3 +71,19 @@ M?i test case nên l?u:
 6. Console error n?u có.
 
 Không ch?p ho?c l?u access token, refresh token, password th?t hay d? li?u cá nhân production.
+
+## D? li?u báo cáo CDTN
+
+| Mã | D? li?u | M?c ?ích |
+|---|---|---|
+| REPORT-PDF-01 | PDF th?t, có `%PDF-` signature, d??i gi?i h?n | Upload thành công và preview inline |
+| REPORT-DOCX-01 | DOCX th?t, có `[Content_Types].xml` và `word/document.xml` | Upload Word và download |
+| REPORT-DOC-01 | DOC th?t có OLE signature | Ki?m tra ??nh d?ng `.doc` |
+| REPORT-EMPTY-01 | File 0 byte | T? ch?i file r?ng |
+| REPORT-FAKE-01 | File text ??i tên `.pdf` | T? ch?i magic bytes không kh?p |
+| REPORT-LARGE-01 | File l?n h?n `Reports:MaxFileSizeBytes` | T? ch?i quá dung l??ng |
+| REPORT-PASS-01 | Version có review PASS | Khóa upload ti?p theo |
+| REPORT-NOTPASS-01 | Version có review NOT_PASS | Cho phép n?p version ti?p theo |
+| REPORT-CONCURRENT-01/02 | Hai file h?p l? khác nhau | Ki?m tra upload ??ng th?i |
+
+Report fixture ph?i g?n v?i `QA-CLASS-01`, nhóm sinh viên active và assignment có lecturer ???c phân công. Không ??t file fixture trong web root ho?c commit binary ch?a d? li?u th?t.

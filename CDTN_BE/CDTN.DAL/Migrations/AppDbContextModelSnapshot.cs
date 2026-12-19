@@ -521,6 +521,190 @@ namespace CDTN.DAL.Migrations
                     b.ToTable("refresh_tokens", (string)null);
                 });
 
+            modelBuilder.Entity("CDTN.DAL.Entities.Report", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClassId")
+                        .HasColumnType("int")
+                        .HasColumnName("class_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasPrecision(6)
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("StudentGroupId")
+                        .HasColumnType("int")
+                        .HasColumnName("student_group_id");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasPrecision(6)
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_reports");
+
+                    b.HasIndex("ClassId")
+                        .HasDatabaseName("ix_reports_class_id");
+
+                    b.HasIndex("StudentGroupId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_reports_student_group_id");
+
+                    b.HasIndex("StudentGroupId", "ClassId")
+                        .HasDatabaseName("ix_reports_student_group_id_class_id");
+
+                    b.ToTable("reports", (string)null);
+                });
+
+            modelBuilder.Entity("CDTN.DAL.Entities.ReportReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("varchar(4000)")
+                        .HasColumnName("comment");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasPrecision(6)
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("ReportVersionId")
+                        .HasColumnType("int")
+                        .HasColumnName("report_version_id");
+
+                    b.Property<int>("Result")
+                        .HasColumnType("int")
+                        .HasColumnName("result");
+
+                    b.Property<DateTime>("ReviewedAt")
+                        .HasPrecision(6)
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("reviewed_at");
+
+                    b.Property<int>("ReviewerId")
+                        .HasColumnType("int")
+                        .HasColumnName("reviewer_id");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasPrecision(6)
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_report_reviews");
+
+                    b.HasIndex("ReviewerId")
+                        .HasDatabaseName("ix_report_reviews_reviewer_id");
+
+                    b.HasIndex("ReportVersionId", "ReviewedAt")
+                        .HasDatabaseName("ix_report_reviews_report_version_id_reviewed_at");
+
+                    b.ToTable("report_reviews", (string)null);
+                });
+
+            modelBuilder.Entity("CDTN.DAL.Entities.ReportVersion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)")
+                        .HasColumnName("content_type");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasPrecision(6)
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint")
+                        .HasColumnName("file_size");
+
+                    b.Property<string>("OriginalFileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("original_file_name");
+
+                    b.Property<int>("ReportId")
+                        .HasColumnType("int")
+                        .HasColumnName("report_id");
+
+                    b.Property<string>("Sha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("char(64)")
+                        .HasColumnName("sha256")
+                        .IsFixedLength();
+
+                    b.Property<string>("StoragePath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)")
+                        .HasColumnName("storage_path");
+
+                    b.Property<string>("StoredFileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("stored_file_name");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasPrecision(6)
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("updated_at");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasPrecision(6)
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("uploaded_at");
+
+                    b.Property<int>("UploaderId")
+                        .HasColumnType("int")
+                        .HasColumnName("uploader_id");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("int")
+                        .HasColumnName("version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_report_versions");
+
+                    b.HasIndex("UploaderId")
+                        .HasDatabaseName("ix_report_versions_uploader_id");
+
+                    b.HasIndex("ReportId", "UploadedAt")
+                        .HasDatabaseName("ix_report_versions_report_id_uploaded_at");
+
+                    b.HasIndex("ReportId", "Version")
+                        .IsUnique()
+                        .HasDatabaseName("ix_report_versions_report_id_version");
+
+                    b.ToTable("report_versions", (string)null);
+                });
+
             modelBuilder.Entity("CDTN.DAL.Entities.Student", b =>
                 {
                     b.Property<int>("UserId")
@@ -1659,6 +1843,70 @@ namespace CDTN.DAL.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("CDTN.DAL.Entities.Report", b =>
+                {
+                    b.HasOne("CDTN.DAL.Entities.TopicClass", "Class")
+                        .WithMany()
+                        .HasForeignKey("ClassId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_reports_topic_classes_class_id");
+
+                    b.HasOne("CDTN.DAL.Entities.StudentGroup", "StudentGroup")
+                        .WithMany()
+                        .HasForeignKey("StudentGroupId", "ClassId")
+                        .HasPrincipalKey("Id", "ClassId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_reports_student_groups_student_group_id_class_id");
+
+                    b.Navigation("Class");
+
+                    b.Navigation("StudentGroup");
+                });
+
+            modelBuilder.Entity("CDTN.DAL.Entities.ReportReview", b =>
+                {
+                    b.HasOne("CDTN.DAL.Entities.ReportVersion", "ReportVersion")
+                        .WithMany("Reviews")
+                        .HasForeignKey("ReportVersionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_report_reviews_report_versions_report_version_id");
+
+                    b.HasOne("CDTN.DAL.Entities.User", "Reviewer")
+                        .WithMany()
+                        .HasForeignKey("ReviewerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_report_reviews_users_reviewer_id");
+
+                    b.Navigation("ReportVersion");
+
+                    b.Navigation("Reviewer");
+                });
+
+            modelBuilder.Entity("CDTN.DAL.Entities.ReportVersion", b =>
+                {
+                    b.HasOne("CDTN.DAL.Entities.Report", "Report")
+                        .WithMany("Versions")
+                        .HasForeignKey("ReportId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_report_versions_reports_report_id");
+
+                    b.HasOne("CDTN.DAL.Entities.User", "Uploader")
+                        .WithMany()
+                        .HasForeignKey("UploaderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_report_versions_users_uploader_id");
+
+                    b.Navigation("Report");
+
+                    b.Navigation("Uploader");
+                });
+
             modelBuilder.Entity("CDTN.DAL.Entities.Student", b =>
                 {
                     b.HasOne("CDTN.DAL.Entities.User", "User")
@@ -1701,7 +1949,7 @@ namespace CDTN.DAL.Migrations
 
             modelBuilder.Entity("CDTN.DAL.Entities.StudentGroupInvitation", b =>
                 {
-                    b.HasOne("CDTN.DAL.Entities.Student", null)
+                    b.HasOne("CDTN.DAL.Entities.Student", "InvitedBy")
                         .WithMany()
                         .HasForeignKey("InvitedById")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1724,6 +1972,8 @@ namespace CDTN.DAL.Migrations
                         .HasConstraintName("fk_student_group_invitations_student_groups_group_id_class_id");
 
                     b.Navigation("Group");
+
+                    b.Navigation("InvitedBy");
 
                     b.Navigation("InvitedClassStudent");
                 });
@@ -1934,6 +2184,16 @@ namespace CDTN.DAL.Migrations
                     b.Navigation("Members");
 
                     b.Navigation("Topics");
+                });
+
+            modelBuilder.Entity("CDTN.DAL.Entities.Report", b =>
+                {
+                    b.Navigation("Versions");
+                });
+
+            modelBuilder.Entity("CDTN.DAL.Entities.ReportVersion", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 
             modelBuilder.Entity("CDTN.DAL.Entities.StudentGroup", b =>

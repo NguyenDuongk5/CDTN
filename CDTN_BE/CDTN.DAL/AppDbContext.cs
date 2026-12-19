@@ -39,6 +39,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<ProgressUpdate> ProgressUpdates => Set<ProgressUpdate>();
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
+    public DbSet<Report> Reports => Set<Report>();
+    public DbSet<ReportVersion> ReportVersions => Set<ReportVersion>();
+    public DbSet<ReportReview> ReportReviews => Set<ReportReview>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder b)
     {
@@ -83,11 +86,44 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         ConfigureTopics(mb);
         ConfigureStudentGroups(mb);
         ConfigureRequests(mb);
+        ConfigureReports(mb);
         ConfigureSystem(mb);
 
         // Không cho phép xóa dây chuyền ở bất kỳ quan hệ nào.
         foreach (var fk in mb.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
             fk.DeleteBehavior = DeleteBehavior.Restrict;
+    }
+
+    private static void ConfigureReports(ModelBuilder mb)
+    {
+        mb.Entity<Report>(e =>
+        {
+            e.HasIndex(x => x.StudentGroupId).IsUnique();
+            e.HasOne(x => x.Class).WithMany().HasForeignKey(x => x.ClassId);
+            e.HasOne(x => x.StudentGroup).WithMany().HasForeignKey(x => new { x.StudentGroupId, x.ClassId })
+                .HasPrincipalKey(x => new { x.Id, x.ClassId });
+        });
+
+        mb.Entity<ReportVersion>(e =>
+        {
+            e.Property(x => x.OriginalFileName).HasMaxLength(255);
+            e.Property(x => x.StoredFileName).HasMaxLength(255);
+            e.Property(x => x.StoragePath).HasMaxLength(500);
+            e.Property(x => x.ContentType).HasMaxLength(150);
+            e.Property(x => x.Sha256).HasMaxLength(64).IsFixedLength();
+            e.HasIndex(x => new { x.ReportId, x.Version }).IsUnique();
+            e.HasIndex(x => new { x.ReportId, x.UploadedAt });
+            e.HasOne(x => x.Report).WithMany(r => r.Versions).HasForeignKey(x => x.ReportId);
+            e.HasOne(x => x.Uploader).WithMany().HasForeignKey(x => x.UploaderId);
+        });
+
+        mb.Entity<ReportReview>(e =>
+        {
+            e.Property(x => x.Comment).HasMaxLength(4000);
+            e.HasIndex(x => new { x.ReportVersionId, x.ReviewedAt });
+            e.HasOne(x => x.ReportVersion).WithMany(v => v.Reviews).HasForeignKey(x => x.ReportVersionId);
+            e.HasOne(x => x.Reviewer).WithMany().HasForeignKey(x => x.ReviewerId);
+        });
     }
 
     private static void ConfigureAccounts(ModelBuilder mb)

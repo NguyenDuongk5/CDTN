@@ -35,6 +35,8 @@ public static class DependencyInjection
         services.AddSingleton<AI.IAiBudgetGate, AI.InMemoryAiBudgetGate>();
         services.AddScoped<AI.ITopicSuggestionService, AI.TopicSuggestionService>();
         services.AddScoped<AI.IAiSuggestionProvider, AI.DisabledAiSuggestionProvider>();
+        services.AddScoped<Reports.IReportService, Reports.ReportService>();
+        services.AddSingleton<Reports.IReportFileStorage, Reports.LocalReportFileStorage>();
         services.AddScoped<AdminSeeder>();
 
         return services;

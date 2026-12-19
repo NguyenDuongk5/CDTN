@@ -8,6 +8,7 @@ import type {
   StartAssignmentResult, StudentInvitationDto, StudentInvitationListQuery,
   LeaveStudentGroupResult, TransferStudentGroupLeaderPayload, TransferStudentGroupLeaderResult,
   StudentProgressUpdateDto,
+  ReportDto, ReportReviewDto, ReportVersionDto,
 } from './types'
 
 async function get<T>(url: string, params?: object): Promise<T> {
@@ -60,4 +61,20 @@ export const studentApi = {
   getInvitation: (invitationId: number) => get<StudentInvitationDto>(`/student/invitations/${invitationId}`),
   acceptInvitation: (invitationId: number) => post<StudentInvitationDto>(`/student/invitations/${invitationId}/accept`, {}),
   declineInvitation: (invitationId: number) => post<StudentInvitationDto>(`/student/invitations/${invitationId}/decline`, {}),
+  getReport: (classId: number, groupId: number) => get<ReportDto>(`/student/classes/${classId}/lecturer-groups/${groupId}/reports`),
+  listReportVersions: (classId: number, groupId: number) =>
+    get<ReportVersionDto[]>(`/student/classes/${classId}/lecturer-groups/${groupId}/reports/versions`),
+  listReportReviews: (classId: number, groupId: number) =>
+    get<ReportReviewDto[]>(`/student/classes/${classId}/lecturer-groups/${groupId}/reports/reviews`),
+  uploadReport: async (classId: number, groupId: number, file: File) => {
+    const form = new FormData()
+    form.append('file', file)
+    return unwrap((await apiClient.post<ApiResponse<ReportDto>>(
+      `/student/classes/${classId}/lecturer-groups/${groupId}/reports`, form,
+    )).data)
+  },
+  reportDownloadUrl: (classId: number, groupId: number, versionId: number) =>
+    `/student/classes/${classId}/lecturer-groups/${groupId}/reports/versions/${versionId}/download`,
+  reportPreviewUrl: (classId: number, groupId: number, versionId: number) =>
+    `/student/classes/${classId}/lecturer-groups/${groupId}/reports/versions/${versionId}/preview`,
 }

@@ -9,6 +9,7 @@ using CDTN.BLL.AI;
 using CDTN.BLL.Auth;
 using CDTN.BLL.Common;
 using CDTN.BLL.Seed;
+using CDTN.BLL.Reports;
 using CDTN.DAL;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
@@ -49,6 +50,7 @@ builder.Services.Configure<ReservationExpirationWorkerOptions>(config.GetSection
 builder.Services.Configure<AuthCookieOptions>(config.GetSection(AuthCookieOptions.Section));
 builder.Services.Configure<CorsSettings>(config.GetSection(CorsSettings.Section));
 builder.Services.Configure<AiOptions>(config.GetSection(AiOptions.Section));
+builder.Services.Configure<ReportOptions>(config.GetSection(ReportOptions.Section));
 
 // ---- Các lớp BLL + DAL ----
 builder.Services.AddBusinessLayer(connectionString);

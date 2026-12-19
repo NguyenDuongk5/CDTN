@@ -27,4 +27,10 @@ describe('notificationApi', () => {
     await notificationApi.markRead(9)
     expect(apiClient.post).toHaveBeenCalledWith('/notifications/9/read')
   })
+
+  it('uses the mark-all-read endpoint', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue({ data: { data: { count: 3 } } })
+    expect(await notificationApi.markAllRead()).toBe(3)
+    expect(apiClient.post).toHaveBeenCalledWith('/notifications/read-all')
+  })
 })

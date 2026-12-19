@@ -32,7 +32,7 @@
 - **Ti?n ?i?u ki?n:** ?ã có tài kho?n active trên database test; ?ang ? màn hình ??ng nh?p.
 - **D? li?u:** Username h?p l?; password ?úng.
 - **Các b??c:** 1. M? trang login. 2. Nh?p username. 3. Nh?p password. 4. Nh?n `??ng nh?p h? th?ng`. 5. Quan sát URL và dashboard.
-- **K?t qu? mong ??i:** Không có l?i; chuy?n ?úng dashboard theo role; tên và role hi?n th? ?úng; refresh trang v?n gi? phiên h?p l?.
+- **K?t qu? mong ??i:** Không có l?i; chuy?n ??ng dashboard theo role; tên và role hi?n th? ?úng; refresh trang v?n gi? phiên h?p l?.
 - **K?t qu? th?c t?:** 
 - **Tr?ng thái:** 
 - **Ghi chú/?nh:** 
@@ -44,7 +44,7 @@
 - **Vai trò:** T?t c?.
 - **Ti?n ?i?u ki?n:** ?ang ? trang login.
 - **D? li?u:** Username t?n t?i và password sai; l?p l?i v?i username không t?n t?i.
-- **Các b??c:** Nh?p d? li?u sai r?i nh?n `??ng nh?p h? th?ng`.
+- **Các b??c:** Nh?p d? li?u sai r?i nhãn `??ng nh?p h? th?ng`.
 - **K?t qu? mong ??i:** Hi?n th? l?i xác th?c; không chuy?n trang; password b? xóa; không l?u access token vào localStorage/sessionStorage.
 - **K?t qu? th?c t?:** 
 - **Tr?ng thái:** 
@@ -134,7 +134,7 @@
 - **Ti?n ?i?u ki?n:** ??ng nh?p ADMIN; có khoa test.
 - **D? li?u:** Tên/mã khoa t?n t?i, không t?n t?i, chu?i r?ng.
 - **Các b??c:** M? `Qu?n lý khoa`; ki?m tra b?ng; nh?p t? khóa; xóa t? khóa; chuy?n trang n?u có.
-- **K?t qu? mong ??i:** Danh sách ?úng; k?t qu? tìm ki?m kh?p; không có d? li?u hi?n th? tr?ng thái r?ng; không l?i khi t? khóa r?ng.
+- **K?t qu? mong ??i:** Danh sách ??ng; k?t qu? tìm ki?m kh?p; không có d? li?u hi?n th? tr?ng thái r?ng; không l?i khi t? khóa r?ng.
 - **K?t qu? th?c t?:** 
 - **Tr?ng thái:** 
 - **Ghi chú/?nh:** 
@@ -318,7 +318,7 @@
 - **Tr?ng thái:** 
 - **Ghi chú/?nh:** 
 
-### STUDENT-MAN-006 — Nh?n, ch?p nh?n, t? ch?i l?i m?i
+### STUDENT-MAN-006 — Nhân, ch?p nh?n, t? ch?i l?i m?i
 
 - **D? li?u:** L?i m?i pending; l?i m?i h?t h?n; l?i m?i ?ã x? lý; nhóm ?ã ?? ch?.
 - **Các b??c:** M? `L?i m?i c?a tôi`; xem chi ti?t; ch?p nh?n; l?p v?i nhóm ??y; t? ch?i l?i m?i khác.
@@ -357,7 +357,7 @@
 - **Ti?n ?i?u ki?n:** Có ??t ?ang m?, ?ã ?óng và danh sách r?ng ? các fixture khác nhau.
 - **D? li?u:** ??t có th?i gian b?t ??u/k?t thúc h?p l?; ID không t?n t?i.
 - **Các b??c:** M? màn hình danh sách ??t; ki?m tra tr?ng thái/th?i gian; tìm ki?m ho?c l?c n?u giao di?n hi?n th?; m? m?t ??t; th? URL ID không t?n t?i.
-- **K?t qu? mong ??i:** Danh sách và tr?ng thái ?úng theo API; ID không t?n t?i ???c x? lý b?ng empty/error state; không l? d? li?u ngoài quy?n.
+- **K?t qu? mong ??i:** Danh sách và tr?ng thái ??ng theo API; ID không t?n t?i ???c x? lý b?ng empty/error state; không l? d? li?u ngoài quy?n.
 - **K?t qu? th?c t?:** 
 - **Tr?ng thái:** 
 - **Ghi chú/?nh:** 
@@ -379,7 +379,7 @@
 
 ### COMMON-MAN-001 — H? s? cá nhân (P1)
 
-- **Vai trò:** T?t c?.
+- **Vai trò:** T?t c?
 - **D? li?u:** Tên/email/phone h?p l?; thi?u và sai ??nh d?ng; giá tr? quá dài.
 - **Các b??c:** M? `H? s? cá nhân`; s?a; l?u; refresh; ??ng nh?p l?i.
 - **K?t qu? mong ??i:** D? li?u h?p l? ???c l?u; validation rõ; không thay ??i tr??ng ngoài quy?n; d? li?u nh?t quán backend/frontend.
@@ -402,7 +402,7 @@
 
 ### COMMON-MAN-002 — Thông báo ??c/ch?a ??c (P1)
 
-- **Vai trò:** T?t c?.
+- **Vai trò:** T?t c?
 - **D? li?u:** Không có thông báo; m?t thông báo; nhi?u thông báo; thông báo ?ã ??c.
 - **Các b??c:** M? `Thông báo`; ki?m tra badge; m? t?ng thông báo; refresh; ki?m tra tr?ng thái.
 - **K?t qu? mong ??i:** Danh sách và s? ch?a ??c ?úng; ?ánh d?u ??c c?p nh?t backend; tr?ng thái gi? sau refresh.
@@ -432,12 +432,230 @@
 
 - **D? li?u:** Dataset r?ng; ?úng 1 trang; nhi?u trang; page/pageSize không h?p l?.
 - **Các b??c:** L?c không k?t qu?; ??i page size; chuy?n trang cu?i/??u; xóa b? l?c.
-- **K?t qu? mong ??i:** Empty state rõ; t?ng s? ?úng; không g?i trang ngoài ph?m vi; b? l?c và danh sách ??ng b?.
+- **K?t qu? mong ??i:** Empty state rõ; t?ng s? ??ng; không g?i trang ngoài ph?m vi; b? l?c và danh sách ??ng b?.
 - **K?t qu? th?c t?:** 
 - **Tr?ng thái:** 
 - **Ghi chú/?nh:** 
 
 ---
+
+## REPORT — N?p và ?ánh giá báo cáo
+
+### REPORT-MAN-001 — Tr??ng nhóm upload PDF thành công (P0)
+
+- **M?c tiêu:** T?o phiên b?n báo cáo ??u tiên.
+- **Vai trò:** STUDENT tr??ng nhóm.
+- **Ti?n ?i?u ki?n:** Nhóm active, có assignment, ch?a có báo cáo.
+- **D? li?u:** File PDF h?p l? d??i gi?i h?n c?u hình.
+- **Các b??c:** M? chi ti?t nhóm; nh?n `N?p báo cáo`; ch?n PDF; ch? upload; refresh; m? l?ch s? phiên b?n.
+- **K?t qu? mong ??i:** Upload thành công; t?o V1; hi?n th? tên, dung l??ng, ngày n?p; file xem/t?i ???c qua API b?o v?.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-002 — Tr??ng nhóm upload DOCX thành công (P0)
+
+- **M?c tiêu:** Ki?m tra ??nh d?ng Word OpenXML.
+- **Vai trò:** STUDENT tr??ng nhóm.
+- **Ti?n ?i?u ki?n:** Nhóm ch?a có phiên b?n PASS.
+- **D? li?u:** File `.docx` th?t có magic bytes ZIP/OpenXML.
+- **Các b??c:** Ch?n file DOCX t?i nút upload; ch? hoàn t?t; ki?m tra l?ch s? và t?i xu?ng.
+- **K?t qu? mong ??i:** T?o phiên b?n m?i; file c? không b? ghi ?è; preview báo rõ DOCX ch?a h? tr? inline n?u ch?a có converter.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-003 — Thành viên th??ng upload b? t? ch?i (P0)
+
+- **M?c tiêu:** Backend không tin c? `isLeader` t? frontend.
+- **Vai trò:** STUDENT thành viên th??ng.
+- **Ti?n ?i?u ki?n:** Thành viên cùng nhóm nh?ng không ph?i leader.
+- **D? li?u:** PDF h?p l?; th? s?a group ID/isLeader trong request.
+- **Các b??c:** G?i tr?c ti?p API upload khi nút b? ?n; th? s?a request.
+- **K?t qu? mong ??i:** API tr? 403; không t?o ReportVersion; không l?u file.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-004 — Upload EXE ho?c extension không cho phép (P0)
+
+- **M?c tiêu:** Ki?m tra allowlist extension và MIME.
+- **Vai trò:** STUDENT tr??ng nhóm.
+- **Ti?n ?i?u ki?n:** Có nhóm ?? ?i?u ki?n upload.
+- **D? li?u:** `malware.exe`, `report.txt`, file ??i tên thành `.pdf` nh?ng không ph?i PDF.
+- **Các b??c:** Th? upload t?ng file; ki?m tra Network và l?ch s?.
+- **K?t qu? mong ??i:** Validation error; không t?o phiên b?n; không có file m? côi.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-005 — File r?ng b? t? ch?i (P1)
+
+- **M?c tiêu:** Không ch?p nh?n file 0 byte.
+- **Vai trò:** STUDENT tr??ng nhóm.
+- **Ti?n ?i?u ki?n:** Có nhóm ?? ?i?u ki?n.
+- **D? li?u:** PDF/DOCX 0 byte.
+- **Các b??c:** Upload file r?ng; ki?m tra thông báo và d? li?u.
+- **K?t qu? mong ??i:** Validation error; không t?ng version; không l?u binary.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-006 — File v??t gi?i h?n b? t? ch?i (P1)
+
+- **M?c tiêu:** Ki?m tra gi?i h?n dung l??ng c?u hình.
+- **Vai trò:** STUDENT tr??ng nhóm.
+- **Ti?n ?i?u ki?n:** Bi?t `Reports:MaxFileSizeBytes` c?a QA.
+- **D? li?u:** File ?úng gi?i h?n và l?n h?n m?t byte.
+- **Các b??c:** Upload l?n l??t hai file; ki?m tra status và l?ch s?.
+- **K?t qu? mong ??i:** File trong gi?i h?n thành công; file v??t gi?i h?n b? t? ch?i.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-007 — Path traversal b? t? ch?i (P0)
+
+- **M?c tiêu:** Không ghi file ngoài storage root.
+- **Vai trò:** STUDENT tr??ng nhóm.
+- **Ti?n ?i?u ki?n:** Có công c? g?i multipart test.
+- **D? li?u:** `..\\report.pdf`, `../report.pdf`, tên r?t dài.
+- **Các b??c:** G?i t?ng request; ki?m tra status và storage.
+- **K?t qu? mong ??i:** Tên không h?p l? b? t? ch?i/basename an toàn; stored filename ng?u nhiên; không ghi ngoài root.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-008 — Gi?ng viên ???c phân công xem báo cáo (P0)
+
+- **M?c tiêu:** ?úng ph?m vi gi?ng viên ???c xem file.
+- **Vai trò:** LECTURER ???c phân công.
+- **Ti?n ?i?u ki?n:** Nhóm có báo cáo và lecturer ???c assignment.
+- **D? li?u:** class/group/version h?p l?.
+- **Các b??c:** M? danh sách nhóm; m? chi ti?t; ch?n phiên b?n; xem/t?i file.
+- **K?t qu? mong ??i:** Xem ???c; không l? StoragePath; file không public.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-009 — Gi?ng viên ngoài ph?m vi b? t? ch?i (P0)
+
+- **M?c tiêu:** Ch?ng IDOR theo lecturer assignment.
+- **Vai trò:** LECTURER không ???c phân công.
+- **Ti?n ?i?u ki?n:** Có ID group/version c?a nhóm khác.
+- **D? li?u:** ID h?p l? nh?ng ngoài ph?m vi.
+- **Các b??c:** G?i metadata, download và preview b?ng API/URL.
+- **K?t qu? mong ??i:** 403/404; không nh?n binary ho?c metadata nh?y c?m.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-010 — Gi?ng viên ?ánh giá PASS (P1)
+
+- **M?c tiêu:** L?u PASS g?n ?úng version.
+- **Vai trò:** LECTURER ???c phân công.
+- **Ti?n ?i?u ki?n:** Có version ch?a ?ánh giá.
+- **D? li?u:** Result `PASS`, comment h?p l?.
+- **Các b??c:** Ch?n version; ch?n `??t`; nh?p comment; xác nh?n; refresh.
+- **K?t qu? mong ??i:** Review có reviewer, th?i gian, version ID và comment; sinh viên th?y PASS.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-011 — Gi?ng viên ?ánh giá NOT_PASS (P1)
+
+- **M?c tiêu:** Cho phép nhóm n?p l?i khi không ??t.
+- **Vai trò:** LECTURER ???c phân công.
+- **Ti?n ?i?u ki?n:** Có version c?n s?a.
+- **D? li?u:** Result `NOT_PASS`, nh?n xét c? th?.
+- **Các b??c:** Ch?n `Ch?a ??t`; nh?p comment; xác nh?n; ki?m tra phía tr??ng nhóm.
+- **K?t qu? mong ??i:** Review g?n ?úng version; tr?ng thái NOT_PASS; nút n?p phiên b?n m?i m?.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-012 — Thi?u nh?n xét b? t? ch?i (P1)
+
+- **M?c tiêu:** Comment là b?t bu?c.
+- **Vai trò:** LECTURER ???c phân công.
+- **Ti?n ?i?u ki?n:** Có version.
+- **D? li?u:** Comment r?ng, kho?ng tr?ng, v??t gi?i h?n.
+- **Các b??c:** Ch?n PASS/NOT_PASS; ?? comment r?ng; nh?n l?u.
+- **K?t qu? mong ??i:** Validation ho?c 400; không t?o review.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-013 — N?p l?i sau NOT_PASS (P0)
+
+- **M?c tiêu:** T?o phiên b?n ti?p theo không c?n yêu c?u m?i.
+- **Vai trò:** STUDENT tr??ng nhóm.
+- **Ti?n ?i?u ki?n:** V1 có review NOT_PASS.
+- **D? li?u:** File h?p l? khác n?i dung.
+- **Các b??c:** Nh?n `N?p phiên b?n m?i`; ch?n file; ki?m tra l?ch s?.
+- **K?t qu? mong ??i:** T?o V2; V1 và comment c? còn; V2 ch?a t? ??ng có k?t qu?.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-014 — B?o toàn l?ch s? phiên b?n (P0)
+
+- **M?c tiêu:** Không ghi ?è binary ho?c metadata.
+- **Vai trò:** Ng??i dùng có quy?n xem.
+- **Ti?n ?i?u ki?n:** Có V1 và V2.
+- **D? li?u:** Hash, tên và ngày c?a t?ng version.
+- **Các b??c:** T?i V1/V2; so sánh n?i dung/hash; xem l?ch s?.
+- **K?t qu? mong ??i:** M?i version gi? file riêng; latest là version l?n nh?t.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-015 — Review c? không b? ghi ?è (P0)
+
+- **M?c tiêu:** L?ch s? review append-only.
+- **Vai trò:** LECTURER, STUDENT.
+- **Ti?n ?i?u ki?n:** V1 ?ã review; V2 t?n t?i.
+- **D? li?u:** Review V1/V2 khác nhau.
+- **Các b??c:** Review V2; xem V1; th? PUT/DELETE review.
+- **K?t qu? mong ??i:** V1 không ??i; không có s?a/xóa l?ch s?; m?i review ?úng version.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-016 — Không upload sau PASS (P0)
+
+- **M?c tiêu:** Khóa upload khi latest ??t.
+- **Vai trò:** STUDENT tr??ng nhóm.
+- **Ti?n ?i?u ki?n:** Latest có review PASS.
+- **D? li?u:** File m?i h?p l?.
+- **Các b??c:** Quan sát UI; th? upload; th? POST tr?c ti?p.
+- **K?t qu? mong ??i:** Nút b? khóa/?n; backend 409; không t?o version m?i.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-017 — Sinh viên không truy c?p file nhóm khác (P0)
+
+- **M?c tiêu:** Ki?m tra quy?n t?ng group/version.
+- **Vai trò:** STUDENT nhóm A.
+- **Ti?n ?i?u ki?n:** Có version c?a nhóm B.
+- **D? li?u:** ID nhóm/version B.
+- **Các b??c:** G?i metadata, download, preview c?a nhóm B.
+- **K?t qu? mong ??i:** 403/404; không nh?n tên file, hash ho?c binary.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
+
+### REPORT-MAN-018 — Upload ??ng th?i không trùng version (P0)
+
+- **M?c tiêu:** Ki?m tra transaction/unique constraint.
+- **Vai trò:** Hai tab ho?c hai request c?a tr??ng nhóm.
+- **Ti?n ?i?u ki?n:** Latest V1 NOT_PASS.
+- **D? li?u:** Hai file h?p l? khác nhau g?i ??ng th?i.
+- **Các b??c:** G?i hai POST cùng lúc; ki?m tra response, l?ch s? và DB QA.
+- **K?t qu? mong ??i:** Không có hai version cùng s?; request c?nh tranh ???c x? lý; file m? côi ???c d?n n?u rollback.
+- **K?t qu? th?c t?:** 
+- **Tr?ng thái:** 
+- **Ghi chú/?nh:** 
 
 ## T?ng h?p test case
 
@@ -449,4 +667,5 @@
 | STUDENT | 4 | 4 | 0 | 8 |
 | Topic period | 0 | 2 | 0 | 2 |
 | Common/UI/Error | 1 | 3 | 2 | 6 |
-| **T?ng c?ng** | **18** | **20** | **2** | **40** |
+| Report | 12 | 6 | 0 | 18 |
+| **T?ng c?ng** | **30** | **26** | **2** | **58** |

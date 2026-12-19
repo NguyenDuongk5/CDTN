@@ -24,4 +24,8 @@ public sealed class NotificationsController(INotificationService notifications) 
         int notificationId, CancellationToken ct) =>
         Ok(ApiResponse<NotificationDto>.Ok(
             await notifications.MarkReadAsync(notificationId, ct), "Đã đánh dấu thông báo là đã đọc."));
+
+    [HttpPost("read-all")]
+    public async Task<ActionResult<ApiResponse<object>>> MarkAllRead(CancellationToken ct) =>
+        Ok(ApiResponse<object>.Ok(new { count = await notifications.MarkAllReadAsync(ct) }, "Đã đánh dấu tất cả thông báo là đã đọc."));
 }

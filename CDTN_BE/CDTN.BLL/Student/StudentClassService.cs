@@ -296,8 +296,25 @@ public sealed class StudentClassService(AppDbContext db, ICurrentUser currentUse
             });
         await db.SaveChangesAsync(ct);
         if (tx is not null) await tx.CommitAsync(ct);
+        await NotifyAssignmentStartedToLecturersAsync(group.Id, cls.Id, group.Name, topic.Title, now, ct);
         return new StartAssignmentResult(group.Id, assignment.Id, assignment.ProgressStatus,
             progress.CreatedAt, progress.CreatedById, memberIds.Count, false);
+    }
+
+    private async Task NotifyAssignmentStartedToLecturersAsync(int groupId, int classId, string groupName, string topicTitle, DateTime createdAt, CancellationToken ct)
+    {
+        try
+        {
+            var ids = await db.TopicAssignments.AsNoTracking().Where(a => a.StudentGroupId == groupId && a.UnassignedAt == null)
+                .SelectMany(a => db.Users.Where(u => u.Id == a.Topic.SupervisorLecturerId && u.IsActive).Select(u => u.Id)
+                    .Concat(db.LecturerGroupMembers.Where(m => m.GroupId == a.Topic.LecturerGroupId && m.Lecturer.User.IsActive).Select(m => m.LecturerId)))
+                .Distinct().ToListAsync(ct);
+            var link = $"/lecturer/classes/{classId}?tab=student-groups&groupId={groupId}&managementTab=progress";
+            var existing = await db.Notifications.Where(n => ids.Contains(n.UserId) && n.Type == "PROGRESS_UPDATED" && n.Link == link).Select(n => n.UserId).ToListAsync(ct);
+            foreach (var id in ids.Except(existing)) db.Notifications.Add(new Notification { UserId = id, Type = "PROGRESS_UPDATED", Title = "Nhóm đã bắt đầu thực hiện", Content = $"Nhóm \"{groupName}\" đã bắt đầu thực hiện chủ đề \"{topicTitle}\".", Link = link, CreatedAt = createdAt });
+            if (ids.Except(existing).Any()) await db.SaveChangesAsync(ct);
+        }
+        catch (Exception) { foreach (var entry in db.ChangeTracker.Entries<Notification>().Where(e => e.State == EntityState.Added)) entry.State = EntityState.Detached; }
     }
 
     public async Task<LeaveStudentGroupResult> LeaveCurrentGroupAsync(

@@ -1,0 +1,67 @@
+﻿START TRANSACTION;
+
+CREATE TABLE `reports` (
+    `id` int NOT NULL AUTO_INCREMENT,
+    `class_id` int NOT NULL,
+    `student_group_id` int NOT NULL,
+    `created_at` datetime(6) NOT NULL,
+    `updated_at` datetime(6) NOT NULL,
+    CONSTRAINT `pk_reports` PRIMARY KEY (`id`),
+    CONSTRAINT `fk_reports_student_groups_student_group_id_class_id` FOREIGN KEY (`student_group_id`, `class_id`) REFERENCES `student_groups` (`id`, `class_id`) ON DELETE RESTRICT,
+    CONSTRAINT `fk_reports_topic_classes_class_id` FOREIGN KEY (`class_id`) REFERENCES `topic_classes` (`id`) ON DELETE RESTRICT
+) CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `report_versions` (
+    `id` int NOT NULL AUTO_INCREMENT,
+    `report_id` int NOT NULL,
+    `version` int NOT NULL,
+    `uploader_id` int NOT NULL,
+    `uploaded_at` datetime(6) NOT NULL,
+    `original_file_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+    `stored_file_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+    `storage_path` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+    `file_size` bigint NOT NULL,
+    `content_type` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+    `sha256` char(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+    `created_at` datetime(6) NOT NULL,
+    `updated_at` datetime(6) NOT NULL,
+    CONSTRAINT `pk_report_versions` PRIMARY KEY (`id`),
+    CONSTRAINT `fk_report_versions_reports_report_id` FOREIGN KEY (`report_id`) REFERENCES `reports` (`id`) ON DELETE RESTRICT,
+    CONSTRAINT `fk_report_versions_users_uploader_id` FOREIGN KEY (`uploader_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT
+) CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `report_reviews` (
+    `id` int NOT NULL AUTO_INCREMENT,
+    `report_version_id` int NOT NULL,
+    `reviewer_id` int NOT NULL,
+    `result` int NOT NULL,
+    `comment` varchar(4000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+    `reviewed_at` datetime(6) NOT NULL,
+    `created_at` datetime(6) NOT NULL,
+    `updated_at` datetime(6) NOT NULL,
+    CONSTRAINT `pk_report_reviews` PRIMARY KEY (`id`),
+    CONSTRAINT `fk_report_reviews_report_versions_report_version_id` FOREIGN KEY (`report_version_id`) REFERENCES `report_versions` (`id`) ON DELETE RESTRICT,
+    CONSTRAINT `fk_report_reviews_users_reviewer_id` FOREIGN KEY (`reviewer_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT
+) CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE INDEX `ix_report_reviews_report_version_id_reviewed_at` ON `report_reviews` (`report_version_id`, `reviewed_at`);
+
+CREATE INDEX `ix_report_reviews_reviewer_id` ON `report_reviews` (`reviewer_id`);
+
+CREATE INDEX `ix_report_versions_report_id_uploaded_at` ON `report_versions` (`report_id`, `uploaded_at`);
+
+CREATE UNIQUE INDEX `ix_report_versions_report_id_version` ON `report_versions` (`report_id`, `version`);
+
+CREATE INDEX `ix_report_versions_uploader_id` ON `report_versions` (`uploader_id`);
+
+CREATE INDEX `ix_reports_class_id` ON `reports` (`class_id`);
+
+CREATE UNIQUE INDEX `ix_reports_student_group_id` ON `reports` (`student_group_id`);
+
+CREATE INDEX `ix_reports_student_group_id_class_id` ON `reports` (`student_group_id`, `class_id`);
+
+INSERT INTO `__EFMigrationsHistory` (`migration_id`, `product_version`)
+VALUES ('20261219042515_AddReports', '8.0.32');
+
+COMMIT;
+

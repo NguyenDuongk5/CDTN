@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Search } from '@element-plus/icons-vue'
 import { lecturerApi } from '@/api/lecturer'
@@ -14,9 +15,12 @@ import {
   maximumReservationDeadline, validateExtensionDeadline, validateExtensionReason,
 } from '@/utils/reservationExtension'
 import EmptyState from '@/components/EmptyState.vue'
+import LecturerReportPanel from '@/components/LecturerReportPanel.vue'
 
 const props = defineProps<{ cls: LecturerClassDto; version: number }>()
 const emit = defineEmits<{ changed: [] }>()
+const route = useRoute() ?? { query: {} }
+const managementTab = ref(route.query.managementTab === 'report' ? 'report' : 'progress')
 
 const rows = ref<StudentGroupDto[]>([])
 const total = ref(0)
@@ -38,6 +42,8 @@ async function load() {
     if (my !== seq) return
     rows.value = res.items
     total.value = res.total
+    const targetGroupId = Number(route.query.groupId)
+    if (targetGroupId && res.items.some(item => item.id === targetGroupId)) void openDetail(targetGroupId)
   } catch (e) {
     if (my === seq) loadError.value = toApiError(e).message
   } finally {
@@ -335,6 +341,10 @@ async function extendReservation() {
             {{ m.fullName }} <span class="text-muted">({{ m.studentCode }})</span><el-tag v-if="m.isLeader" size="small" class="ml">Trưởng nhóm</el-tag>
           </div>
 
+          <section class="management-card">
+            <h3>Quản lý chuyên đề</h3>
+          <el-tabs v-model="managementTab" class="management-tabs">
+            <el-tab-pane label="Tiến độ thực hiện" name="progress">
           <h4>Chủ đề hiện tại</h4>
           <template v-if="detail.group.topic">
             <p class="topic">{{ detail.group.topic.topicTitle }}
@@ -377,18 +387,25 @@ async function extendReservation() {
             </el-timeline-item>
           </el-timeline>
 
-          <h4>Lịch sử chủ đề</h4>
-          <el-table :data="detail.history" size="small">
-            <el-table-column prop="topicTitle" label="Chủ đề" min-width="180" />
-            <el-table-column label="Giao lúc" width="140"><template #default="{ row }">{{ formatDateTime(row.assignedAt) }}</template></el-table-column>
-            <el-table-column label="Hạn giữ chỗ" min-width="190"><template #default="{ row }">{{ formatReservationDeadline(row.reservationExpiresAt) }}</template></el-table-column>
-            <el-table-column label="Kết thúc" min-width="200">
-              <template #default="{ row }">
-                <template v-if="row.unassignedAt"><el-tag size="small" type="info">{{ reservationReleaseLabel(row.releaseType) }}</el-tag> · {{ formatDateTime(row.unassignedAt) }}<div class="text-muted sub">{{ row.unassignedByName ? `${row.unassignedByName}: ` : '' }}{{ row.unassignReason }}</div></template>
-                <el-tag v-else type="success" size="small" effect="plain">Đang thực hiện</el-tag>
-              </template>
-            </el-table-column>
-          </el-table>
+           <h4>Lịch sử chủ đề</h4>
+           <el-table :data="detail.history" size="small">
+             <el-table-column prop="topicTitle" label="Chủ đề" min-width="180" />
+             <el-table-column label="Giao lúc" width="140"><template #default="{ row }">{{ formatDateTime(row.assignedAt) }}</template></el-table-column>
+             <el-table-column label="Hạn giữ chỗ" min-width="190"><template #default="{ row }">{{ formatReservationDeadline(row.reservationExpiresAt) }}</template></el-table-column>
+             <el-table-column label="Kết thúc" min-width="200">
+               <template #default="{ row }">
+                 <template v-if="row.unassignedAt"><el-tag size="small" type="info">{{ reservationReleaseLabel(row.releaseType) }}</el-tag> · {{ formatDateTime(row.unassignedAt) }}<div class="text-muted sub">{{ row.unassignedByName ? `${row.unassignedByName}: ` : '' }}{{ row.unassignReason }}</div></template>
+                 <el-tag v-else type="success" size="small" effect="plain">Đang thực hiện</el-tag>
+               </template>
+             </el-table-column>
+           </el-table>
+
+            </el-tab-pane>
+            <el-tab-pane label="Báo cáo chuyên đề" name="report">
+              <LecturerReportPanel :class-id="props.cls.id" :group-id="detail.group.id" />
+            </el-tab-pane>
+          </el-tabs>
+          </section>
         </template>
       </div>
     </el-dialog>
@@ -457,5 +474,7 @@ h4 { margin: 18px 0 8px; font-size: 14px; }
 .row { display: flex; gap: 12px; }
 .grow { flex: 1; }
 .timeline { padding-left: 4px; }
+.management-card { margin-top: 18px; padding: 16px; border: 1px solid var(--el-border-color-lighter); border-radius: 8px; }
+.management-card h3 { margin: 0 0 8px; }
 @media (max-width: 767px) { .toolbar__sel { width: 100%; } }
 </style>

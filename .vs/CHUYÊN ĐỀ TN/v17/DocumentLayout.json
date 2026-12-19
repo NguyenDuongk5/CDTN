@@ -3,40 +3,120 @@
   "WorkspaceRootPath": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\MANUAL_TEST_CASES.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:MANUAL_TEST_CASES.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\TEST_EXECUTION_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:TEST_EXECUTION_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\MANUAL_TEST_REPORT.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:MANUAL_TEST_REPORT.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\TEST_DATA.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:TEST_DATA.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\Migrations\\AddReports-review.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.DAL\\Migrations\\AddReports-review.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\auth\\LoginView.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\views\\auth\\LoginView.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\TEST_CASES.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:TEST_CASES.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.Tests\\AuthorizationContractTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.Tests\\AuthorizationContractTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\auth\\LoginView.spec.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\views\\auth\\LoginView.spec.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\utils\\navigation.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\utils\\navigation.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\Entities\\Reports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.DAL\\Entities\\Reports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\DependencyInjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.BLL\\DependencyInjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.API\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.API\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\types.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\api\\types.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\student.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\api\\student.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\lecturer.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\api\\lecturer.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\components\\StudentReportPanel.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\components\\StudentReportPanel.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\student\\StudentMyGroupView.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\views\\student\\StudentMyGroupView.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\components\\LecturerReportPanel.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\components\\LecturerReportPanel.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\lecturer\\tabs\\StudentGroupsTab.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\views\\lecturer\\tabs\\StudentGroupsTab.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.Tests\\ReportServiceTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.Tests\\ReportServiceTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.API\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.API\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\Migrations\\AddReports-review.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.DAL\\Migrations\\AddReports-review.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\DesignTimeDbContextFactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.DAL\\DesignTimeDbContextFactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\CDTN.DAL.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.DAL\\CDTN.DAL.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\components\\StudentReportPanel.spec.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\components\\StudentReportPanel.spec.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Notifications\\NotificationService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.BLL\\Notifications\\NotificationService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.API\\Controllers\\NotificationsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.API\\Controllers\\NotificationsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\notifications.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\api\\notifications.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\NotificationsView.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\views\\NotificationsView.vue||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Lecturer\\StudentGroupService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.BLL\\Lecturer\\StudentGroupService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Student\\StudentClassService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.BLL\\Student\\StudentClassService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\notifications.spec.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_FE\\src\\api\\notifications.spec.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Reports\\ReportService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.BLL\\Reports\\ReportService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.Tests\\NotificationServiceTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CDTN_BE\\CDTN.Tests\\NotificationServiceTests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -46,7 +126,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 18,
           "Children": [
             {
               "$type": "Bookmark",
@@ -74,59 +154,330 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "TEST_EXECUTION_GUIDE.md",
-              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\TEST_EXECUTION_GUIDE.md",
-              "RelativeDocumentMoniker": "TEST_EXECUTION_GUIDE.md",
-              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\TEST_EXECUTION_GUIDE.md",
-              "RelativeToolTip": "TEST_EXECUTION_GUIDE.md",
-              "ViewState": "AgIAACMAAAAAAAAAAAAwwE8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-12-18T15:15:51.556Z",
+              "DocumentIndex": 28,
+              "Title": "NotificationServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.Tests\\NotificationServiceTests.cs",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.Tests\\NotificationServiceTests.cs",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.Tests\\NotificationServiceTests.cs",
+              "RelativeToolTip": "CDTN_BE\\CDTN.Tests\\NotificationServiceTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T06:45:22.12Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "MANUAL_TEST_REPORT.md",
-              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\MANUAL_TEST_REPORT.md",
-              "RelativeDocumentMoniker": "MANUAL_TEST_REPORT.md",
-              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\MANUAL_TEST_REPORT.md",
-              "RelativeToolTip": "MANUAL_TEST_REPORT.md",
-              "ViewState": "AgIAACUAAAAAAAAAAAAwwFEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-12-18T15:15:38.143Z",
+              "DocumentIndex": 27,
+              "Title": "ReportService.cs",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Reports\\ReportService.cs",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.BLL\\Reports\\ReportService.cs",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Reports\\ReportService.cs",
+              "RelativeToolTip": "CDTN_BE\\CDTN.BLL\\Reports\\ReportService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T06:45:22.014Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "TEST_DATA.md",
-              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\TEST_DATA.md",
-              "RelativeDocumentMoniker": "TEST_DATA.md",
-              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\TEST_DATA.md",
-              "RelativeToolTip": "TEST_DATA.md",
-              "ViewState": "AgIAAB0AAAAAAAAAAAAwwEkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-12-18T15:15:24.97Z",
+              "DocumentIndex": 26,
+              "Title": "notifications.spec.ts",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\notifications.spec.ts",
+              "RelativeDocumentMoniker": "CDTN_FE\\src\\api\\notifications.spec.ts",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\notifications.spec.ts",
+              "RelativeToolTip": "CDTN_FE\\src\\api\\notifications.spec.ts",
+              "ViewState": "AgIAACEAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-19T06:40:16.766Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "StudentClassService.cs",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Student\\StudentClassService.cs",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.BLL\\Student\\StudentClassService.cs",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Student\\StudentClassService.cs",
+              "RelativeToolTip": "CDTN_BE\\CDTN.BLL\\Student\\StudentClassService.cs",
+              "ViewState": "AgIAADcBAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T06:33:36.206Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "StudentGroupService.cs",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Lecturer\\StudentGroupService.cs",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.BLL\\Lecturer\\StudentGroupService.cs",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Lecturer\\StudentGroupService.cs",
+              "RelativeToolTip": "CDTN_BE\\CDTN.BLL\\Lecturer\\StudentGroupService.cs",
+              "ViewState": "AgIAALwAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T06:33:30.004Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "NotificationsView.vue",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\NotificationsView.vue",
+              "RelativeDocumentMoniker": "CDTN_FE\\src\\views\\NotificationsView.vue",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\NotificationsView.vue",
+              "RelativeToolTip": "CDTN_FE\\src\\views\\NotificationsView.vue",
+              "ViewState": "AgIAACkAAAAAAAAAAEBVwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003491|",
+              "WhenOpened": "2026-12-19T06:31:52.413Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "notifications.ts",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\notifications.ts",
+              "RelativeDocumentMoniker": "CDTN_FE\\src\\api\\notifications.ts",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\notifications.ts",
+              "RelativeToolTip": "CDTN_FE\\src\\api\\notifications.ts",
+              "ViewState": "AgIAABMAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-19T06:31:46.322Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "NotificationsController.cs",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.API\\Controllers\\NotificationsController.cs",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.API\\Controllers\\NotificationsController.cs",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.API\\Controllers\\NotificationsController.cs",
+              "RelativeToolTip": "CDTN_BE\\CDTN.API\\Controllers\\NotificationsController.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T06:31:46.219Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "NotificationService.cs",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Notifications\\NotificationService.cs",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.BLL\\Notifications\\NotificationService.cs",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\Notifications\\NotificationService.cs",
+              "RelativeToolTip": "CDTN_BE\\CDTN.BLL\\Notifications\\NotificationService.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T06:31:46.014Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "StudentReportPanel.spec.ts",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\components\\StudentReportPanel.spec.ts",
+              "RelativeDocumentMoniker": "CDTN_FE\\src\\components\\StudentReportPanel.spec.ts",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\components\\StudentReportPanel.spec.ts",
+              "RelativeToolTip": "CDTN_FE\\src\\components\\StudentReportPanel.spec.ts",
+              "ViewState": "AgIAAC0AAAAAAAAAAIBJwD4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-19T06:12:52.892Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CDTN.DAL.csproj",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\CDTN.DAL.csproj",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.DAL\\CDTN.DAL.csproj",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\CDTN.DAL.csproj",
+              "RelativeToolTip": "CDTN_BE\\CDTN.DAL\\CDTN.DAL.csproj",
+              "ViewState": "AgIAAA4AAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-19T05:00:50.24Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "DesignTimeDbContextFactory.cs",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\DesignTimeDbContextFactory.cs",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.DAL\\DesignTimeDbContextFactory.cs",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\DesignTimeDbContextFactory.cs",
+              "RelativeToolTip": "CDTN_BE\\CDTN.DAL\\DesignTimeDbContextFactory.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T05:00:49.233Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "MANUAL_TEST_CASES.md",
-              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\MANUAL_TEST_CASES.md",
-              "RelativeDocumentMoniker": "MANUAL_TEST_CASES.md",
-              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\MANUAL_TEST_CASES.md",
-              "RelativeToolTip": "MANUAL_TEST_CASES.md",
-              "ViewState": "AgIAACoAAAAAAAAAAAAAAFYAAABjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-12-18T15:15:13.112Z",
+              "Title": "AddReports-review.sql ",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\Migrations\\AddReports-review.sql",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.DAL\\Migrations\\AddReports-review.sql",
+              "ToolTip": "AddReports-review.sql ",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-19T04:38:25.163Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.API\\appsettings.json",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.API\\appsettings.json",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.API\\appsettings.json",
+              "RelativeToolTip": "CDTN_BE\\CDTN.API\\appsettings.json",
+              "ViewState": "AgIAAC0AAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-19T04:35:12.501Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ReportServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.Tests\\ReportServiceTests.cs",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.Tests\\ReportServiceTests.cs",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.Tests\\ReportServiceTests.cs",
+              "RelativeToolTip": "CDTN_BE\\CDTN.Tests\\ReportServiceTests.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAIBJwJIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T04:32:34.823Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "StudentGroupsTab.vue",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\lecturer\\tabs\\StudentGroupsTab.vue",
+              "RelativeDocumentMoniker": "CDTN_FE\\src\\views\\lecturer\\tabs\\StudentGroupsTab.vue",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\lecturer\\tabs\\StudentGroupsTab.vue",
+              "RelativeToolTip": "CDTN_FE\\src\\views\\lecturer\\tabs\\StudentGroupsTab.vue",
+              "ViewState": "AgIAABQAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003491|",
+              "WhenOpened": "2026-12-19T04:29:48.095Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "LecturerReportPanel.vue",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\components\\LecturerReportPanel.vue",
+              "RelativeDocumentMoniker": "CDTN_FE\\src\\components\\LecturerReportPanel.vue",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\components\\LecturerReportPanel.vue",
+              "RelativeToolTip": "CDTN_FE\\src\\components\\LecturerReportPanel.vue",
+              "ViewState": "AgIAADoAAAAAAAAAAIBJwIEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003491|",
+              "WhenOpened": "2026-12-19T04:28:28.742Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "StudentMyGroupView.vue",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\student\\StudentMyGroupView.vue",
+              "RelativeDocumentMoniker": "CDTN_FE\\src\\views\\student\\StudentMyGroupView.vue",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\student\\StudentMyGroupView.vue",
+              "RelativeToolTip": "CDTN_FE\\src\\views\\student\\StudentMyGroupView.vue",
+              "ViewState": "AgIAAA8AAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003491|",
+              "WhenOpened": "2026-12-19T04:28:19.892Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "StudentReportPanel.vue",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\components\\StudentReportPanel.vue",
+              "RelativeDocumentMoniker": "CDTN_FE\\src\\components\\StudentReportPanel.vue",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\components\\StudentReportPanel.vue",
+              "RelativeToolTip": "CDTN_FE\\src\\components\\StudentReportPanel.vue",
+              "ViewState": "AgIAAGkAAAAAAAAAAABhwIgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003491|",
+              "WhenOpened": "2026-12-19T04:28:09.341Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "lecturer.ts",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\lecturer.ts",
+              "RelativeDocumentMoniker": "CDTN_FE\\src\\api\\lecturer.ts",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\lecturer.ts",
+              "RelativeToolTip": "CDTN_FE\\src\\api\\lecturer.ts",
+              "ViewState": "AgIAAEkAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-19T04:26:14.449Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "student.ts",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\student.ts",
+              "RelativeDocumentMoniker": "CDTN_FE\\src\\api\\student.ts",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\student.ts",
+              "RelativeToolTip": "CDTN_FE\\src\\api\\student.ts",
+              "ViewState": "AgIAAEsAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-19T04:26:14.401Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "types.ts",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\types.ts",
+              "RelativeDocumentMoniker": "CDTN_FE\\src\\api\\types.ts",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\api\\types.ts",
+              "RelativeToolTip": "CDTN_FE\\src\\api\\types.ts",
+              "ViewState": "AgIAALcCAAAAAAAAAEBdwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-19T04:26:14.049Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.API\\Program.cs",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.API\\Program.cs",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.API\\Program.cs",
+              "RelativeToolTip": "CDTN_BE\\CDTN.API\\Program.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T04:22:49.887Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DependencyInjection.cs",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\DependencyInjection.cs",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.BLL\\DependencyInjection.cs",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.BLL\\DependencyInjection.cs",
+              "RelativeToolTip": "CDTN_BE\\CDTN.BLL\\DependencyInjection.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T04:22:49.824Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "Reports.cs",
+              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\Entities\\Reports.cs",
+              "RelativeDocumentMoniker": "CDTN_BE\\CDTN.DAL\\Entities\\Reports.cs",
+              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.DAL\\Entities\\Reports.cs",
+              "RelativeToolTip": "CDTN_BE\\CDTN.DAL\\Entities\\Reports.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T04:21:49.002Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "LoginView.vue",
               "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\auth\\LoginView.vue",
               "RelativeDocumentMoniker": "CDTN_FE\\src\\views\\auth\\LoginView.vue",
@@ -134,12 +485,11 @@
               "RelativeToolTip": "CDTN_FE\\src\\views\\auth\\LoginView.vue",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003491|",
-              "WhenOpened": "2026-12-18T14:44:02.185Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-18T14:44:02.185Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 3,
               "Title": "navigation.ts",
               "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\utils\\navigation.ts",
               "RelativeDocumentMoniker": "CDTN_FE\\src\\utils\\navigation.ts",
@@ -147,38 +497,11 @@
               "RelativeToolTip": "CDTN_FE\\src\\utils\\navigation.ts",
               "ViewState": "AgIAAAAAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
-              "WhenOpened": "2026-12-18T14:29:51.788Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-18T14:29:51.788Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "LoginView.spec.ts",
-              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\auth\\LoginView.spec.ts",
-              "RelativeDocumentMoniker": "CDTN_FE\\src\\views\\auth\\LoginView.spec.ts",
-              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_FE\\src\\views\\auth\\LoginView.spec.ts",
-              "RelativeToolTip": "CDTN_FE\\src\\views\\auth\\LoginView.spec.ts",
-              "ViewState": "AgIAAAMAAAAAAAAAAIBJwFEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
-              "WhenOpened": "2026-12-18T14:28:09.127Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "TEST_CASES.md",
-              "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\TEST_CASES.md",
-              "RelativeDocumentMoniker": "TEST_CASES.md",
-              "ToolTip": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\TEST_CASES.md",
-              "RelativeToolTip": "TEST_CASES.md",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAABQAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-12-18T14:28:09.095Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 2,
               "Title": "AuthorizationContractTests.cs",
               "DocumentMoniker": "C:\\Users\\thain\\Desktop\\CHUY\u00CAN \u0110\u1EC0 TN\\CDTN_BE\\CDTN.Tests\\AuthorizationContractTests.cs",
               "RelativeDocumentMoniker": "CDTN_BE\\CDTN.Tests\\AuthorizationContractTests.cs",
@@ -186,8 +509,7 @@
               "RelativeToolTip": "CDTN_BE\\CDTN.Tests\\AuthorizationContractTests.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T14:28:09.061Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-18T14:28:09.061Z"
             }
           ]
         }
