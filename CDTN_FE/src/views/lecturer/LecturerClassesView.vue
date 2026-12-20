@@ -104,6 +104,15 @@ void load()
           </el-table-column>
         </el-table>
       </div>
+      <div v-if="rows.length" class="mobile-card-list">
+        <article v-for="row in rows" :key="row.id" class="mobile-data-card" @click="open(row)">
+          <div class="mobile-data-card__top"><strong>{{ row.code }}</strong><el-tag :type="CLASS_STATUS_TAG[row.status as ClassStatus]" size="small">{{ CLASS_STATUS_LABELS[row.status as ClassStatus] }}</el-tag></div>
+          <h3>{{ row.name }}</h3><p>{{ row.semester }} · {{ row.academicYear }}</p>
+          <div class="role-list"><el-tag v-if="row.isMainLecturer" type="danger" size="small">Phụ trách chính</el-tag><el-tag v-for="g in row.myGroups" :key="g.groupId" size="small" effect="plain">{{ g.name }}</el-tag></div>
+          <dl><div><dt>Nhóm sinh viên</dt><dd>{{ row.studentCount }}</dd></div><div><dt>Chủ đề</dt><dd>{{ row.topicCount }}</dd></div></dl>
+          <el-button link type="primary" @click.stop="open(row)">Xem chi tiết</el-button>
+        </article>
+      </div>
 
       <el-pagination v-if="total > 0" v-model:current-page="query.page" v-model:page-size="query.pageSize" class="pager"
         background layout="total, sizes, prev, pager, next" :page-sizes="[10, 20, 50]" :total="total"
@@ -118,8 +127,14 @@ void load()
 .toolbar__status { width: 180px; }
 .table-wrap { overflow-x: auto; }
 .table-wrap :deep(.el-table__row) { cursor: pointer; }
+.mobile-card-list { display: none; }
+.mobile-data-card { padding: 16px; border: 1px solid var(--app-border); border-radius: 12px; background: var(--app-surface); box-shadow: var(--app-shadow); cursor: pointer; }
+.mobile-data-card + .mobile-data-card { margin-top: 10px; }
+.mobile-data-card__top { display: flex; justify-content: space-between; align-items: center; color: var(--app-primary); }
+.mobile-data-card h3 { margin: 10px 0 4px; color: var(--app-text); font-size: 16px; }.mobile-data-card p { margin: 0 0 12px; color: var(--app-text-muted); }.role-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.mobile-data-card dl { display: flex; gap: 24px; margin: 0 0 8px; }.mobile-data-card dt { color: var(--app-text-muted); font-size: 11px; text-transform: uppercase; }.mobile-data-card dd { margin: 2px 0 0; color: var(--app-text); }
 .pager { margin-top: 16px; justify-content: flex-end; flex-wrap: wrap; }
 .mb { margin-bottom: 16px; }
 .tag { margin: 2px 4px 2px 0; }
-@media (max-width: 600px) { .toolbar__status { width: 100%; } }
+@media (max-width: 767px) { .toolbar__status { width: 100%; }.table-wrap { display: none; }.mobile-card-list { display: block; } }
 </style>

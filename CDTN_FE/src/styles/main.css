@@ -2,48 +2,48 @@
 :root {
   color-scheme: light;
 
-  --app-navy: #2f4e6f;
-  --app-navy-hover: #4b6c8f;
-  --app-blue: #6d8db4;
-  --app-lavender: #9da2cc;
-  --app-orchid: #c8a7cf;
-  --app-blush: #e6c1bc;
-  --app-cream: #f8eadf;
+  --app-navy: #172033;
+  --app-navy-hover: #2f59c5;
+  --app-blue: #356ae6;
+  --app-lavender: #dbe5ff;
+  --app-orchid: #e7edff;
+  --app-blush: #ffe4df;
+  --app-cream: #f6f8fc;
 
   --app-primary: var(--app-navy);
-  --app-primary-dark: #243f5b;
+  --app-primary-dark: #2449a8;
   --app-primary-hover: var(--app-navy-hover);
-  --app-primary-soft: #e9eef4;
-  --app-accent-soft: #f0eef8;
-  --app-bg: #fcf6f1;
-  --app-surface: #fffdfb;
-  --app-surface-muted: #f8f4f5;
-  --app-border: #d9dce5;
-  --app-border-strong: #b9c5d4;
-  --app-text: #26384a;
-  --app-text-muted: #667586;
-  --app-sidebar-text: #f7f3ef;
-  --app-sidebar-muted: #d8e1eb;
+  --app-primary-soft: #edf2ff;
+  --app-accent-soft: #f3f6ff;
+  --app-bg: #f6f8fc;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f8faff;
+  --app-border: #e8edf4;
+  --app-border-strong: #cbd5e5;
+  --app-text: #172033;
+  --app-text-muted: #718096;
+  --app-sidebar-text: #ffffff;
+  --app-sidebar-muted: #cbd7f5;
   --app-sidebar-width: 248px;
   --app-sidebar-collapsed: 72px;
   --app-header-height: 64px;
-  --app-radius: 12px;
-  --app-shadow: 0 2px 6px rgba(47, 78, 111, 0.06), 0 10px 28px rgba(47, 78, 111, 0.08);
-  --app-focus-ring: 0 0 0 3px rgba(109, 141, 180, 0.24);
+  --app-radius: 14px;
+  --app-shadow: 0 1px 2px rgba(23, 32, 51, 0.03), 0 8px 24px rgba(23, 32, 51, 0.06);
+  --app-focus-ring: 0 0 0 3px rgba(53, 106, 230, 0.18);
 
-  --el-color-primary: #2f4e6f;
-  --el-color-primary-light-3: #6d839b;
-  --el-color-primary-light-5: #97a7b7;
-  --el-color-primary-light-7: #c1cad4;
-  --el-color-primary-light-8: #d5dce2;
-  --el-color-primary-light-9: #e9eef4;
-  --el-color-primary-dark-2: #263f5a;
-  --el-color-info: #6d8db4;
-  --el-color-success: #4f806a;
-  --el-color-warning: #a06d3f;
-  --el-color-danger: #a5525b;
-  --el-bg-color: #fffdfb;
-  --el-bg-color-page: #fcf6f1;
+  --el-color-primary: #356ae6;
+  --el-color-primary-light-3: #6f96ed;
+  --el-color-primary-light-5: #9ab5f3;
+  --el-color-primary-light-7: #c4d4fa;
+  --el-color-primary-light-8: #d9e4fc;
+  --el-color-primary-light-9: #edf2ff;
+  --el-color-primary-dark-2: #2449a8;
+  --el-color-info: #6f8fca;
+  --el-color-success: #4f9a72;
+  --el-color-warning: #d18b3b;
+  --el-color-danger: #d06464;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f6f8fc;
   --el-bg-color-overlay: #ffffff;
   --el-fill-color: #f4f1f3;
   --el-fill-color-light: #f8f5f4;
@@ -52,23 +52,23 @@
   --el-fill-color-dark: #ebe8ec;
   --el-fill-color-darker: #dedce2;
   --el-fill-color-blank: #fffdfb;
-  --el-border-color: #d9dce5;
-  --el-border-color-light: #e5e3e8;
-  --el-border-color-lighter: #eeebed;
+  --el-border-color: #e8edf4;
+  --el-border-color-light: #edf1f7;
+  --el-border-color-lighter: #f3f5f9;
   --el-border-color-extra-light: #f4f1f2;
   --el-border-color-dark: #b9c5d4;
-  --el-text-color-primary: #26384a;
-  --el-text-color-regular: #43566a;
-  --el-text-color-secondary: #667586;
+  --el-text-color-primary: #172033;
+  --el-text-color-regular: #3f4d63;
+  --el-text-color-secondary: #718096;
   --el-text-color-placeholder: #8995a1;
   --el-text-color-disabled: #a8afb7;
   --el-mask-color: rgba(35, 50, 68, 0.5);
   --el-mask-color-extra-light: rgba(35, 50, 68, 0.22);
-  --el-border-radius-base: 8px;
+  --el-border-radius-base: 10px;
   --el-border-radius-small: 6px;
   --el-box-shadow-light: 0 6px 20px rgba(47, 78, 111, 0.12);
   --el-box-shadow-lighter: 0 3px 14px rgba(47, 78, 111, 0.09);
-  --el-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --el-font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 *,
@@ -88,6 +88,7 @@ body {
   font-family: var(--el-font-family);
   color: var(--app-text);
   background: var(--app-bg);
+  font-size: 14px;
   -webkit-font-smoothing: antialiased;
 }
 

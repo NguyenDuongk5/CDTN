@@ -114,6 +114,10 @@ onBeforeUnmount(closePreview)
       </el-upload>
     </div>
     <el-alert v-if="report?.latestVersion && report.latestVersion.reviews.some(review => review.result === 'PASS')" type="success" :closable="false" title="Phiên bản mới nhất đã đạt; bạn vẫn có thể nộp phiên bản mới." />
+    <div v-if="report?.latestVersion" class="latest-report">
+      <div><span class="eyebrow">Phiên bản mới nhất</span><h3>V{{ report.latestVersion.version }} · {{ report.latestVersion.originalFileName }}</h3><p>{{ new Date(report.latestVersion.uploadedAt).toLocaleString('vi-VN') }}</p></div>
+      <div class="latest-report__actions"><el-tag v-if="report.latestVersion.reviews[0]" :type="report.latestVersion.reviews[0].result === 'PASS' ? 'success' : 'danger'">{{ report.latestVersion.reviews[0].result === 'PASS' ? 'Đạt' : 'Chưa đạt' }}</el-tag><el-tag v-else type="info">Chờ đánh giá</el-tag><el-button size="small" type="primary" @click="preview(report.latestVersion)">Xem phiên bản mới nhất</el-button></div>
+    </div>
     <el-empty v-if="!versions.length && !loading" description="Chưa có báo cáo" />
     <el-table v-else :data="versions" row-key="id">
       <el-table-column prop="version" label="Phiên bản" width="110"><template #default="{ row }">V{{ row.version }}</template></el-table-column>
@@ -132,5 +136,5 @@ onBeforeUnmount(closePreview)
 </template>
 
 <style scoped>
-.report-panel{margin-top:16px}.title-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.preview-panel{margin-top:16px;border:1px solid var(--el-border-color);min-height:120px}.preview-toolbar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--el-border-color)}.report-preview{border:0;width:100%;height:720px;display:block}.docx-preview-container{max-height:720px;overflow:auto;padding:16px;background:#f5f7fa}.docx-preview-container :deep(.docx-wrapper){padding:16px 0}
+.report-panel{margin-top:16px}.title-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.latest-report{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px 0;padding:16px;border:1px solid var(--app-border);border-radius:12px;background:var(--app-primary-soft)}.latest-report h3{margin:4px 0;color:var(--app-text);font-size:16px}.latest-report p{margin:0;color:var(--app-text-muted);font-size:12px}.eyebrow{color:var(--app-primary);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.latest-report__actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.preview-panel{margin-top:16px;border:1px solid var(--el-border-color);min-height:120px}.preview-toolbar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--el-border-color)}.report-preview{border:0;width:100%;height:720px;display:block}.docx-preview-container{max-height:720px;overflow:auto;padding:16px;background:#f5f7fa}.docx-preview-container :deep(.docx-wrapper){padding:16px 0}@media (max-width:600px){.latest-report{align-items:flex-start;flex-direction:column}.latest-report__actions{width:100%}}
 </style>

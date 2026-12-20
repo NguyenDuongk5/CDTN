@@ -22,6 +22,9 @@ const loggingOut = ref(false)
 const menu = computed(() => menuFor(auth.role, auth.mustChangePassword))
 const activePath = computed(() => route.path)
 const pageTitle = computed(() => route.meta.title ?? '')
+const breadcrumbs = computed(() => route.matched
+  .map(record => typeof record.meta.title === 'string' ? record.meta.title : '')
+  .filter(Boolean))
 const initials = computed(() => {
   const parts = (auth.user?.fullName ?? '').trim().split(/\s+/)
   return (parts.at(-1)?.[0] ?? auth.user?.username[0] ?? '?').toUpperCase()
@@ -114,7 +117,12 @@ async function confirmLogout() {
                            @click="toggleSidebar">
                     <el-icon :size="20"><Expand v-if="isMobile || collapsed" /><Fold v-else /></el-icon>
                 </el-button>
-                <span class="header__title">{{ pageTitle }}</span>
+                <div class="header__context">
+                  <el-breadcrumb v-if="!isMobile && breadcrumbs.length > 1" separator="/" aria-label="Đường dẫn hiện tại">
+                    <el-breadcrumb-item v-for="item in breadcrumbs" :key="item">{{ item }}</el-breadcrumb-item>
+                  </el-breadcrumb>
+                  <span class="header__title">{{ pageTitle }}</span>
+                </div>
             </div>
 
             <div class="header__actions">
@@ -181,6 +189,9 @@ async function confirmLogout() {
   min-height: 100%;
 }
 
+.header__context { min-width: 0; }
+.header__context :deep(.el-breadcrumb) { margin-bottom: 3px; font-size: 11px; }
+
 .sidebar {
   position: sticky;
   top: 0;
@@ -192,6 +203,11 @@ async function confirmLogout() {
   box-shadow: 4px 0 18px rgba(47, 78, 111, 0.14);
   transition: width 0.2s ease;
   overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .header { padding-inline: 12px; }
+  .header__actions { gap: 4px; }
 }
 
 .is-collapsed .sidebar {

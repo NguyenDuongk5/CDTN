@@ -12,7 +12,7 @@ namespace CDTN.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/lecturer")]
-[Authorize(Roles = "LECTURER")]
+[Authorize(Roles = "ADMIN,LECTURER")]
 [Produces("application/json")]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class LecturerController(
